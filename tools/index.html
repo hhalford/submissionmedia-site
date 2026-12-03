@@ -276,7 +276,7 @@ btn.addEventListener("click", async () => {
 });
 
 // Mailchimp signup (JSONP, so it works on a static site)
-const MC = ""; // Mailchimp embedded form action URL goes here
+const MC = "https://gmail.us1.list-manage.com/subscribe/post?u=dab6b84a9b86720eb3276690e&id=98b17ef0c0&f_id=00e3c3e1f0"; // Henry Does YouTube audience
 const form = document.getElementById("signup"), smsg = document.getElementById("smsg"), sbtn = document.getElementById("sbtn");
 form.addEventListener("submit", e => {
   e.preventDefault();
@@ -290,7 +290,7 @@ form.addEventListener("submit", e => {
   const sc = document.createElement("script");
   const done = (ok, text) => { sbtn.disabled = false; smsg.textContent = text; sc.remove(); delete window[cb]; if (ok) form.reset(); };
   window[cb] = r => {
-    if (r && r.result === "success") done(true, "You're in. Check your inbox to confirm.");
+    if (r && r.result === "success") done(true, "You're in. The next tool comes straight to your inbox.");
     else done(false, /already subscribed/i.test(r && r.msg || "") ? "You're already on the list." : "That didn't work. Check your email and try again.");
   };
   sc.onerror = () => done(false, "That didn't work. Please try again in a minute.");
