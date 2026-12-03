@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free YouTube AI Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a peer who builds things, short and plain, like Ghost Skills but for coaches.
+   IDEA: a YouTube studio shelf; every tool is a "pack" that came from a video, scrubbed with the brand progress bar.
+   PICTURE: the working Channel Doctor report itself, run on Henry's own BJJ channel.
+   COLOUR and TYPE: paper, ink and signal orange from Henry's brand; Bricolage Grotesque over Inter.
+   LAYOUT: hero with report card, the prompt with Copy, coming-soon shelf, three steps, ink teardown band. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F5F0,#111111);--ink:light-dark(#111111,#F7F5F0);--soft:light-dark(#4a4844,#c9c5bc);
+--card:light-dark(#FFFFFF,#1b1b1b);--deep:light-dark(#EFECE5,#181818);--line:light-dark(#E4E0D8,#2c2b29);
+--sig:#F04E12;--sigink:light-dark(#B4380B,#FF7A47);--tint:light-dark(#FFE9E0,#2a1a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.copy:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.bar{position:relative;height:6px;border-radius:6px;background:var(--line)}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--sig)}
+.bar i::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 3px var(--bg)}
+/* header */
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.mark{font:800 22px/1 "Bricolage Grotesque",sans-serif;text-decoration:none;display:inline-block}
+.mark .bar{margin-top:8px;height:4px}.mark .bar i{width:62%}.mark .bar i::after{width:10px;height:10px;margin-top:-5px;right:-5px}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:500}
+nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:clamp(28px,5vw,64px)}
+.lede{font-size:18px;color:var(--soft);margin:20px 0 28px;max-width:34em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--soft);margin-top:16px}
+/* report card */
+.report{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(17,17,17,.35)}
+.rtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font:600 13px/1 Inter,sans-serif;background:var(--tint);color:var(--sigink);padding:7px 11px;border-radius:999px}
+.rtitle{font:800 20px/1.1 "Bricolage Grotesque",sans-serif}
+.verdict{font-size:15px;border-left:3px solid var(--sig);padding-left:12px;margin-bottom:16px}
+.rlabel{font:600 13px/1 Inter,sans-serif;color:var(--soft);margin:14px 0 8px}
+.vid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.vid b{font-weight:600}.vid span{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px}
+.vid .bar{grid-column:1/-1;height:4px;margin-top:4px}.vid .bar i::after{display:none}
+.swap{display:grid;gap:6px;font-size:15px;background:var(--deep);border-radius:12px;padding:12px 14px}
+.swap s{color:var(--soft)}.swap strong{font-weight:600}
+.small{font-size:13px;color:var(--soft);margin-top:12px}
+/* tool section */
+.tool{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,48px);align-items:start}
+.tool .lede{margin:14px 0 22px}
+.io{display:grid;gap:14px}
+.io div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.io h3{font-size:17px;margin-bottom:8px}
+.io ul{margin:0;padding-left:18px;color:var(--soft)}
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line);background:var(--deep)}
+.phead strong{font:600 15px/1.2 Inter,sans-serif}
+.copy{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--sig);color:#111;font:600 15px/1 Inter,sans-serif;cursor:pointer}
+.copy[data-done]{background:var(--ink);color:var(--bg)}
+pre{margin:0;padding:18px;max-height:440px;overflow:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.hint{font-size:14px;color:var(--soft);padding:10px 18px 16px}
+/* shelf */
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pack .bar{height:4px}.pack .bar i::after{display:none}
+.pack p{color:var(--soft);font-size:15px}
+.soon{align-self:flex-start;font:600 12px/1 Inter,sans-serif;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:s}
+.step{border-top:3px solid var(--ink);padding-top:16px}
+.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:var(--sig);color:#111;font:800 16px/1 "Bricolage Grotesque",sans-serif;vertical-align:2px}
+.step p{color:var(--soft);margin-top:8px}
+/* signup */
+.signup{display:grid;gap:8px;max-width:420px;margin-top:28px}
+.signup label{font-weight:600;font-size:15px}
+.signup input{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif}
+.signup input:focus-visible{outline:3px solid var(--sig);outline-offset:1px}
+.signup .btn{margin-top:8px;justify-self:start}
+.signup .msg{font-size:15px;min-height:1.4em}
+.hp{position:absolute;left:-5000px}
+/* teardown band */
+.dark{background:#111111;color:#F7F5F0}
+.dark .lede{color:#c9c5bc}
+.dark .btn.solid{background:var(--sig);color:#111;border-color:var(--sig)}
+.dark .btn{border-color:#F7F5F0;color:#F7F5F0}
+.cta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
+.cta ul{margin:0;padding-left:18px;color:#c9c5bc;display:grid;gap:6px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+@media (max-width:900px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.hero,.tool,.cta{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.shelf{grid-template-columns:minmax(0,1fr)}nav{display:none}.report{padding:16px}}
+</style>
+</head>
+<body>
+
+<div class="band" style="padding-bottom:0">
+<div class="wrap">
+<header>
+  <a class="mark" href="/" aria-label="Henry Does YouTube home">Henry Does YouTube<div class="bar"><i></i></div></a>
+  <nav><a href="#doctor">Channel Doctor</a><a href="#next">What's next</a><a href="/#book">Book a call</a></nav>
+</header>
+
+<section class="hero" id="top">
+  <div>
+    <h1>Free AI tools that show you which videos bring clients</h1>
+    <p class="lede">Each tool comes from one of my videos. Copy it, paste it into ChatGPT or Claude, and get straight answers about your own channel. No signup needed.</p>
+    <div class="ctas">
+      <a class="btn solid" href="#doctor">Get Channel Doctor</a>
+      <a class="btn" href="#signup">Get the next tool first</a>
+    </div>
+    <p class="note">Works in ChatGPT, Claude and Gemini, free versions included.</p>
+  </div>
+
+  <div class="report" aria-label="Example Channel Doctor report">
+    <div class="rtop"><span class="rtitle">Channel Doctor report</span><span class="tag">Example: my jiu-jitsu channel</span></div>
+    <p class="verdict">Long-form does the heavy lifting: 6 videos brought in 87% of views. The best ones solve a problem every white belt has. The weakest just name a technique.</p>
+    <p class="rlabel">Buyer videos</p>
+    <div id="vids"></div>
+    <p class="rlabel">Title fix</p>
+    <div class="swap"><s>Crab Ride Basics</s><strong>How to Take the Back From Anywhere</strong></div>
+    <p class="small">Real output from my channel's 21 videos, views as of 3 Dec 2026.</p>
+  </div>
+</section>
+</div>
+</div>
+
+<section class="band" id="doctor">
+<div class="wrap tool">
+  <div>
+    <span class="tag">Tool 01</span>
+    <h2 style="margin-top:14px">Channel Doctor</h2>
+    <p class="lede">Paste in what you sell and your last 10–20 videos. It tells you which videos bring in people who might buy, what to make next and how to fix your titles.</p>
+    <div class="io">
+      <div><h3>You paste in</h3><ul><li>What you sell and the price</li><li>Who your ideal client is</li><li>Your last 10–20 videos: title, views, long-form or Short, days since posting</li></ul></div>
+      <div><h3>You get back</h3><ul><li>Your best and worst videos for attracting buyers</li><li>What your winners have in common</li><li>5 next videos with titles, plus 3 titles rewritten</li><li>One fix for this week</li></ul></div>
+    </div>
+  </div>
+
+  <div class="prompt">
+    <div class="phead"><strong>The prompt</strong><button class="copy" id="copy" type="button">Copy prompt</button></div>
+    <pre id="ptext"></pre>
+    <p class="hint" id="hint">Fill in the bits in [brackets] before you send it. Tip: copy your titles and views from YouTube Studio's Content tab.</p>
+  </div>
+</div>
+</section>
+
+<section class="band" id="next" style="background:var(--deep)">
+<div class="wrap">
+  <h2>More tools on the way</h2>
+  <p class="lede" style="margin-bottom:0">Each one comes from a video. Leave your email and you'll get every new one the day it's out.</p>
+  <div class="shelf" id="shelf"></div>
+  <form class="signup" id="signup" novalidate>
+    <label for="fname">First name</label>
+    <input id="fname" name="FNAME" autocomplete="given-name" placeholder="Your first name">
+    <label for="email">Email</label>
+    <input id="email" name="EMAIL" type="email" autocomplete="email" required placeholder="you@example.com">
+    <div class="hp" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off"></div>
+    <button class="btn solid" type="submit" id="sbtn">Send me the next one</button>
+    <p class="msg" id="smsg" role="status"></p>
+  </form>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><h3>Copy the prompt</h3><p>Hit Copy on the tool you want. It's free and needs no signup.</p></div>
+    <div class="step"><h3>Paste it into your AI</h3><p>Open ChatGPT, Claude or Gemini and paste it into a new chat.</p></div>
+    <div class="step"><h3>Fill in your details</h3><p>Swap the [brackets] for your own offer and videos, then send. Answers take about a minute.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="band dark" id="teardown">
+<div class="wrap cta">
+  <div>
+    <h2>Want a human to look at it properly?</h2>
+    <p class="lede" style="margin:16px 0 24px">The prompt gets you started. On a free 20-minute call we look at your channel together and I show you three fixes: titles, thumbnails, hooks or the route from viewer to client.</p>
+    <div class="ctas"><a class="btn solid" href="/#book">Book a free call</a></div>
+  </div>
+  <ul>
+    <li>For coaches and business owners who sell something</li>
+    <li>Specific to your channel, not a template</li>
+    <li>No hard sell</li>
+  </ul>
+</div>
+</section>
+
+<div class="band" style="padding-block:28px">
+<footer class="wrap"><span>Henry Does YouTube, by Henry Halford</span><span>Free tools for turning YouTube views into clients</span></footer>
+</div>
+
+<script>
+{
+const prompt = `You are Channel Doctor, a YouTube strategist for coaches and business owners. Your job is to find which videos bring in people who might buy, not just views.
+
+Here's my info:
+- What I sell and the price: [e.g. 12-week online coaching, £150 a month]
+- Who my ideal client is: [e.g. dads in their 30s who want to lose 10kg]
+- My last 10–20 videos, one per line: title | views | long-form or Short | days since posting
+[paste here]
+- Videos I know brought in DMs, calls or sales (optional): [list them, or write "don't know"]
+
+How to work:
+1. Use only the numbers I give you. Never make up figures. If something isn't in my data, say so.
+2. Judge long-form videos and Shorts separately. Work out the median views for each and compare every video to its own median.
+3. Allow for age. A video that's only a few days old hasn't finished picking up views.
+4. Judge how well each video's topic matches what I sell. A video can get lots of views from people who will never buy.
+5. Write in plain English with short sentences. No jargon, no hype.
+
+Give me back, in this order:
+1. The verdict: two sentences on what's working and what isn't.
+2. Buyer videos: the 3 videos most likely to bring me clients (good views and a topic my ideal client cares about), plus 1–2 that got views from the wrong people. Say why.
+3. Patterns: what my best videos have in common (topic, the problem they solve, title style) and what my weakest have in common.
+4. Next 5 videos: topics my ideal client would search for or click on, each with one line on why it fits what I sell.
+5. Better titles: rewrite my 3 weakest titles and give each of the 5 new videos a title. Use formats like these, adapted to my niche:
+   - Give me [X] minutes and I'll [result]
+   - The only [topic] video you'll ever need
+   - How to [result] faster than [comparison]
+   - If you don't understand this, you don't understand [topic]
+   - Why [common advice] is wrong
+   - [Number] mistakes that stop you [result]
+   Keep every title under 60 characters and make each one promise a clear result.
+6. One fix for this week: the single change that would make the biggest difference.
+
+Finish with this line, word for word:
+"Want a human to do this properly, with your thumbnails, hooks and a plan to turn viewers into clients? Book a free 20-minute call with Henry: https://submissionmedia.com/#book"`;
+
+const vids = [
+  ["How to Learn Jiu-Jitsu Faster Than Everyone in Your Gym", "65.8K", 100],
+  ["Give Me 13 Minutes and I'll Make Your Guard Impossible to Pass", "36.4K", 55],
+  ["The Only Escapes Video You Need (4 days old)", "19.6K", 30]
+];
+const packs = [
+  ["Title Machine", "Turns one video idea into 10 titles that promise a clear result."],
+  ["Hook Writer", "Writes the first 20 seconds so people stop clicking off."],
+  ["Thumbnail Brief", "Plans a thumbnail your editor or Canva can build in minutes."],
+  ["Repurposer", "Turns one long video into reels, posts and an email."]
+];
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("ptext").textContent = prompt;
+document.getElementById("vids").innerHTML = vids.map(([t, v, w]) =>
+  `<div class="vid"><b>${esc(t)}</b><span>${esc(v)} views</span><div class="bar"><i style="width:${w}%"></i></div></div>`).join("");
+document.getElementById("shelf").innerHTML = packs.map(([n, d]) =>
+  `<div class="pack"><div class="bar"><i style="width:0%"></i></div><h3>${esc(n)}</h3><p>${esc(d)}</p><span class="soon">Coming soon</span></div>`).join("");
+
+const btn = document.getElementById("copy"), hint = document.getElementById("hint");
+btn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(prompt);
+    btn.textContent = "Copied";
+    btn.dataset.done = "1";
+    setTimeout(() => { btn.textContent = "Copy prompt"; delete btn.dataset.done; }, 2200);
+  } catch (e) {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById("ptext"));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    hint.textContent = "Your browser blocked the copy button, so the prompt is selected instead. Press Ctrl+C (or Cmd+C) to copy it.";
+  }
+});
+
+// Mailchimp signup (JSONP, so it works on a static site)
+const MC = ""; // Mailchimp embedded form action URL goes here
+const form = document.getElementById("signup"), smsg = document.getElementById("smsg"), sbtn = document.getElementById("sbtn");
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const email = form.EMAIL.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { smsg.textContent = "Please enter a valid email address."; return; }
+  if (document.getElementById("hp").value) return;
+  if (!MC) { smsg.textContent = "Signups open very soon. Check back in a day or two."; return; }
+  sbtn.disabled = true; smsg.textContent = "Adding you...";
+  const cb = "mc" + Date.now();
+  const url = MC.replace("/post?", "/post-json?") + "&EMAIL=" + encodeURIComponent(email) + "&FNAME=" + encodeURIComponent(form.FNAME.value.trim()) + "&c=" + cb;
+  const sc = document.createElement("script");
+  const done = (ok, text) => { sbtn.disabled = false; smsg.textContent = text; sc.remove(); delete window[cb]; if (ok) form.reset(); };
+  window[cb] = r => {
+    if (r && r.result === "success") done(true, "You're in. Check your inbox to confirm.");
+    else done(false, /already subscribed/i.test(r && r.msg || "") ? "You're already on the list." : "That didn't work. Check your email and try again.");
+  };
+  sc.onerror = () => done(false, "That didn't work. Please try again in a minute.");
+  sc.src = url; document.body.appendChild(sc);
+});
+}
+</script>
+</body>
+</html>

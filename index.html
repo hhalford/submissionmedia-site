@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henry Does YouTube | YouTube for coaches</title>
+<meta name="description" content="Done-for-you YouTube for coaches and business owners: ideas, packaging, editing and the route from video to booked call.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--ink:#111111;--soft:#3D3D3D;--mute:#5C5C5C;--card:#FFFFFF;--deep:#EFECE5;--line:#E4E0D8;--sig:#F04E12;--sigink:#B4380B;--tint:#FFE9E0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+a{color:var(--sigink)}a:hover{color:#8A2A07}
+.w{max-width:1120px;margin:0 auto;padding-inline:24px}
+.narrow{max-width:760px;margin:0 auto;padding-inline:24px}
+.sec{padding-block:88px}
+.alt{background:var(--deep);border-block:1px solid var(--line)}
+.eyebrow{color:var(--sigink);font-weight:600;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--sig);color:#111;text-decoration:none;font-weight:600}
+.btn:hover{color:#111;filter:brightness(.95)}
+.btn.ghost{background:transparent;border:1px solid var(--ink);min-height:44px;padding:0 20px;border-radius:10px;font-size:15px}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.row>*{flex:1 1 260px}
+.soft{color:var(--soft)}
+/* header */
+header .w{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-block:20px}
+.mark{font:800 21px/1 "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
+.mark .bar{position:relative;height:4px;margin-top:8px;border-radius:4px;background:var(--line)}
+.mark .bar i{position:absolute;inset:0 38% 0 0;border-radius:4px;background:var(--sig)}
+.mark .bar i::after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--sig)}
+.nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.nav a.plain{color:var(--soft);text-decoration:none;font-weight:500}
+/* hero */
+.hero{padding-block:72px 64px;display:flex;flex-direction:column;gap:24px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.05;letter-spacing:-.02em;max-width:900px}
+.hero .lede{font-size:20px;color:var(--soft);max-width:700px}
+.stat{font:700 40px/1.1 "Bricolage Grotesque",sans-serif;color:var(--sig)}
+.small{font-size:13px;color:var(--mute)}
+/* system */
+.step{display:flex;flex-direction:column;gap:10px}
+.step .n{font-family:"Bricolage Grotesque",sans-serif;color:var(--sigink);font-weight:700}
+.step h3{font-size:20px}
+.tick{display:flex;gap:12px;align-items:flex-start;color:var(--soft)}
+.tick svg{flex:0 0 20px;margin-top:4px}
+.when{display:flex;gap:16px}.when b{flex:0 0 96px;color:var(--sigink);font-weight:600}
+/* offer */
+.offer{border:2px solid var(--sig);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:16px;background:var(--card)}
+.pill{background:var(--tint);color:var(--sigink);border:1px solid #F6C3AE;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
+/* about */
+.mono{flex:0 1 320px;height:360px;border-radius:20px;background:var(--ink);color:var(--bg);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;gap:14px}
+.mono b{font:800 96px/1 "Bricolage Grotesque",sans-serif}
+.mono .bar{position:relative;height:6px;border-radius:6px;background:#333}
+.mono .bar i{position:absolute;inset:0 30% 0 0;border-radius:6px;background:var(--sig)}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--sigink)}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:12px;color:var(--soft)}
+footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--mute);font-size:14px;padding-block:28px}
+@media (max-width:600px){.sec{padding-block:64px}.hero{padding-block:48px}.nav a.plain{display:none}.when b{flex-basis:76px}}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+  <a class="mark" href="/">Henry Does YouTube<div class="bar"><i></i></div></a>
+  <nav class="nav"><a class="plain" href="/tools/">Free AI tools</a><a class="btn ghost" href="#book">Book a call</a></nav>
+</div></header>
+
+<section class="w hero">
+  <div class="eyebrow">Done-for-you YouTube for coaches</div>
+  <h1>Turn your YouTube channel into your best source of clients.</h1>
+  <p class="lede">You film once a week. I handle the ideas, packaging, editing and the path from video to booked call.</p>
+  <div class="row" style="align-items:center;gap:16px 24px">
+    <a class="btn" href="#book" style="flex:0 0 auto">Book a free call</a>
+    <a href="#system" style="flex:0 0 auto;color:var(--soft);font-weight:500">See how it works</a>
+  </div>
+  <div class="small">2 founding spots for January 2027</div>
+</section>
+
+<section class="w" style="padding-bottom:72px">
+  <div class="row">
+    <div class="card"><div class="stat">235k views</div><div class="soft">on my own jiu-jitsu channel, from 21 videos</div></div>
+    <div class="card"><div class="stat">65.8k views</div><div class="soft">on one video, "How to Learn Jiu-Jitsu Faster Than Everyone in Your Gym"</div></div>
+    <div class="card"><div class="stat">87%</div><div class="soft">of those views came from just 6 long-form videos</div></div>
+  </div>
+  <p class="small" style="margin-top:12px">My own channel, as of December 2026. Client results vary by niche and how consistently you film.</p>
+</section>
+
+<section class="alt" style="border-bottom:0;background:transparent;border-top:1px solid var(--line)"><div class="narrow sec" style="display:flex;flex-direction:column;gap:20px">
+  <h2 style="font-size:clamp(30px,4vw,44px)">The edit was never the problem.</h2>
+  <p class="soft">You've heard YouTube is where the best clients come from. So you posted. Ten videos, a few hundred views each, no enquiries. Or you hired an editor, the videos looked great, and nothing changed.</p>
+  <p class="soft">What decides whether a video brings you clients happens before you hit record, and after the video ends. That's the part most people skip.</p>
+</div></section>
+
+<section class="alt"><div class="w row" style="padding-block:72px;gap:32px">
+  <div style="flex:1 1 300px"><h2 style="font-size:32px">Why YouTube, and why now</h2></div>
+  <div style="flex:2 1 420px;display:flex;flex-direction:column;gap:16px" class="soft">
+    <p>An Instagram post lasts a day. A good YouTube video brings in leads for years.</p>
+    <p>And someone who's watched you for 40 minutes turns up to a call already half-sold.</p>
+  </div>
+</div></section>
+
+<section id="system" class="w sec" style="display:flex;flex-direction:column;gap:32px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:720px">
+    <div class="eyebrow">The method</div>
+    <h2 style="font-size:clamp(30px,4vw,44px)">The Viewer-to-Client System</h2>
+  </div>
+  <div class="row" id="steps"></div>
+</section>
+
+<section class="w row" style="padding-bottom:88px;gap:48px">
+  <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:20px">
+    <h2 style="font-size:32px">What you get each month</h2>
+    <div id="included" style="display:flex;flex-direction:column;gap:20px"></div>
+  </div>
+  <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:20px">
+    <h2 style="font-size:32px">How it works</h2>
+    <div class="when"><b>Week 1</b><span class="soft">Onboarding and strategy call. You get your 90-day plan.</span></div>
+    <div class="when"><b>Week 2</b><span class="soft">First filming session, about 90 minutes.</span></div>
+    <div class="when"><b>Week 3</b><span class="soft">Your first video goes live.</span></div>
+    <div class="when"><b>Monthly</b><span class="soft">Review, report and your next four ideas.</span></div>
+  </div>
+</section>
+
+<section class="alt"><div class="w row" style="padding-block:72px">
+  <div class="card" style="flex-basis:380px"><h3 style="font-size:20px;margin-bottom:12px">This is for you if</h3><p class="soft" style="margin-bottom:8px">You're a coach, expert or business owner with something that's already selling.</p><p class="soft">You'll film once a week and want YouTube to bring you clients, not just views.</p></div>
+  <div class="card" style="flex-basis:380px"><h3 style="font-size:20px;margin-bottom:12px">It's not for you if</h3><p class="soft" style="margin-bottom:8px">You only want AdSense money.</p><p class="soft">You don't have an offer to sell yet.</p></div>
+</div></section>
+
+<section class="w sec row" style="gap:24px;align-items:stretch">
+  <div class="offer" style="flex:2 1 460px">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><h2 style="font-size:30px">Full System</h2><span class="pill">2 founding spots</span></div>
+    <p class="soft">Ideas, packaging, editing and the route from video to booked call, all done for you. 3-month minimum, then rolling with 30 days' notice. You own the channel, the footage and every video.</p>
+    <p class="soft">The price depends on how many videos you post. We'll go through it on the call, with no hard sell.</p>
+    <a class="btn" href="#book" style="align-self:flex-start">Book a free call</a>
+  </div>
+  <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px">
+    <div class="card" style="border-radius:20px"><h3 style="font-size:18px;margin-bottom:8px">Already have an editor?</h3><p class="soft" style="font-size:16px">Packaging and Strategy: ideas, outlines, titles and thumbnails, while your editor keeps editing.</p></div>
+    <div class="card" style="border-radius:20px"><h3 style="font-size:18px;margin-bottom:8px">The guarantee</h3><p class="soft" style="font-size:16px">Post the videos we make, on schedule, for 90 days. If they don't average more views than your videos from the 90 days before, you get a full refund.</p></div>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--line)"><div class="w sec row" style="gap:40px;align-items:center">
+  <div class="mono" aria-hidden="true"><b>HH</b><div class="bar"><i></i></div></div>
+  <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px">
+    <h2 style="font-size:36px">Hi, I'm Henry.</h2>
+    <p class="soft">I came from B2B sales and CRM, and I train jiu-jitsu. I built my own channel to over 230,000 views and a paid community, then grew two other channels for free to prove it wasn't luck.</p>
+    <p class="soft">Now I do it full-time for coaches who'd rather coach than edit.</p>
+    <p><a href="https://www.youtube.com/@henryhalfordbjj" target="_blank" rel="noopener" style="font-weight:500">See my own channel</a> · <a href="/tools/" style="font-weight:500">Try my free AI tools</a></p>
+  </div>
+</div></section>
+
+<section class="alt"><div class="narrow sec" style="display:flex;flex-direction:column;gap:12px">
+  <h2 style="font-size:36px;margin-bottom:16px">Questions</h2>
+  <div id="faqs"></div>
+</div></section>
+
+<section id="book" class="narrow" style="padding-block:104px;display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center">
+  <h2 style="font-size:clamp(32px,5vw,52px)">Book a free call.</h2>
+  <p class="soft" style="font-size:19px">20 minutes. We look at your channel together, I show you three fixes, and if it's a fit I'll explain how working together looks.</p>
+  <a class="btn" id="bookbtn" href="https://tally.so/r/gbMekN" target="_blank" rel="noopener" style="min-height:56px;padding:0 32px;font-size:18px">Book your call</a>
+</section>
+
+<footer style="border-top:1px solid var(--line)"><div class="w">
+  <span>© 2026 Henry Halford · Submission Media</span>
+  <span>YouTube strategy, packaging and editing for coaches</span>
+</div></footer>
+
+<script>
+{
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const steps = [
+  ["Ideas","Videos built from your sales calls and what's already working in your niche.","videos your future clients actually want to watch."],
+  ["Packaging","Title and thumbnail before we film a second.","more of the right people click."],
+  ["Production","You film from my outline. I edit for retention: hook, pacing, payoff.","they watch to the end and trust you."],
+  ["Pipeline","Every video points to one next step: your freebie, your list or a call.","viewers become leads you can see and count."]
+];
+const included = [
+  "A monthly strategy call and your plan for the month",
+  "4 video ideas with outlines, built around what your buyers want",
+  "4 titles and 4 thumbnails, written before you film",
+  "4 long-form edits and 8 Shorts cut from them",
+  "Upload, descriptions, chapters and pinned comments",
+  "Your freebie or offer link set up in every video",
+  "A monthly report: views against your old average, and the leads that came from YouTube"
+];
+const faqs = [
+  ["How much of my time does it take?","About 2 hours a week: one filming session and a quick review of the edit."],
+  ["Do I need a studio?","No. A phone, a decent mic and a window. I'll send you a kit list."],
+  ["How much does it cost?","It depends on how many videos you post each month. You get a clear price on the call, and the guarantee covers you either way."],
+  ["I already have an editor.","Then Packaging and Strategy is the better fit: I handle the ideas, titles and thumbnails, and your editor keeps editing."],
+  ["When will I see results?","Packaging changes usually show in the first few videos. Leads build over 60 to 90 days, which is why the minimum is 3 months."],
+  ["Who owns the channel and footage?","You do, always."]
+];
+const tick = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F04E12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+document.getElementById("steps").innerHTML = steps.map(([t,d,r],i) =>
+  `<div class="card step"><div class="n">0${i+1}</div><h3>${esc(t)}</h3><p class="soft" style="font-size:16px">${esc(d)}</p><p style="font-size:15px"><b>Result:</b> ${esc(r)}</p></div>`).join("");
+document.getElementById("included").innerHTML = included.map(t => `<div class="tick">${tick}<span>${esc(t)}</span></div>`).join("");
+document.getElementById("faqs").innerHTML = faqs.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+}
+</script>
+</body>
+</html>
