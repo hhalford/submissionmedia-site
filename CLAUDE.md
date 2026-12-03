@@ -32,7 +32,7 @@ It is served by GitHub Pages at **https://youtube.submissionmedia.com** (see `CN
 - Lead magnet: the Channel Doctor prompt (Instagram keyword DOCTOR). The call is the upgrade.
 
 ## Open items
-1. Turn on **Enforce HTTPS** in the repo's Pages settings once GitHub issues the certificate. The DNS check was still running on 3 Dec at 19:15.
+1. Done 3 Dec 2026: the site is live over HTTPS and Enforce HTTPS is on. The copy button and Mailchimp signup were tested on the live /tools page.
 2. Henry needs to **reconnect Google Calendar in Calendly** (Settings → Calendars). Until he does, the booking page says "calendar unavailable" and no Meet links get created.
 3. Calendly shows "Henry (Owner Fanxcel)" and the URL uses `fanxcel`. Henry may want his own name and URL.
 4. Record a 3–5 minute sales video and put it in the hero `.frame`. Add a photo of Henry and real testimonials when he sends them.
