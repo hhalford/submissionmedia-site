@@ -12,7 +12,8 @@ It is served by GitHub Pages at **https://youtube.submissionmedia.com** (see `CN
 ## Files
 - `index.html`: the landing page. Structure follows two pages Henry likes, story-os.ai/launch-room and editoracademy.com/masterclass: an eyebrow line, a result-first headline, a framed proof panel where a sales video will go later, "Book a free call", a proof bar, "Does this sound like you?", his story, the Viewer-to-Client System, the first 90 days, what's included, the offer and guarantee, FAQ, and booking.
 - `tools/index.html`: free AI tools page. five copy-paste prompts (Channel Doctor, Title Machine, Hook Writer, Thumbnail Brief, Repurposer), each in a `prompts` object in the script with one shared copy button handler (`data-p` → `#p-<key>`), plus an on-brand email signup that posts to Mailchimp by JSONP. To add a tool: add a section like the others, a key in `prompts` and a row in `packs`. Every prompt ends with the same "Book a free 20-minute call" line.
-- Both pages are single self-contained HTML files with inline CSS and JS. No build step.
+- `swipe/index.html`: the Coach's Title and Thumbnail Swipe File (40 title formats, 10 thumbnail layouts), the email magnet. It's `noindex` and not in the nav: the /tools signup reveals the link after a successful signup, and welcome email 1 links to it. Same CSS as /tools.
+- All pages are single self-contained HTML files with inline CSS and JS. No build step.
 
 ## Brand
 - Colours: paper `#F7F5F0`, ink `#111111`, accent ultraviolet `#6C4BFF`, accent for small text `#4B2FD6`, tint `#EEEAFF`, line `#E4E0D8`, deep paper `#EFECE5`. Text on the accent is always white. (Orange `#F04E12` was retired on 3 Dec 2026.)

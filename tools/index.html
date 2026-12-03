@@ -249,15 +249,15 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 
 <section class="band" id="next" style="background:var(--deep)">
 <div class="wrap">
-  <h2>Get new tools first</h2>
-  <p class="lede" style="margin-bottom:0">Each one comes from a video. Leave your email and you'll get every new one the day it's out.</p>
+  <h2>Get the swipe file, plus every new tool first</h2>
+  <p class="lede" style="margin-bottom:0">40 title formats and 10 thumbnail layouts that work for coaches. Leave your email and it opens straight away, and you'll get every new tool the day it's out.</p>
   <form class="signup" id="signup" novalidate>
     <label for="fname">First name</label>
     <input id="fname" name="FNAME" autocomplete="given-name" placeholder="Your first name">
     <label for="email">Email</label>
     <input id="email" name="EMAIL" type="email" autocomplete="email" required placeholder="you@example.com">
     <div class="hp" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off"></div>
-    <button class="btn solid" type="submit" id="sbtn">Send me new tools</button>
+    <button class="btn solid" type="submit" id="sbtn">Get the swipe file</button>
     <p class="msg" id="smsg" role="status"></p>
   </form>
 </div>
@@ -500,9 +500,11 @@ form.addEventListener("submit", e => {
   const url = MC.replace("/post?", "/post-json?") + "&EMAIL=" + encodeURIComponent(email) + "&FNAME=" + encodeURIComponent(form.FNAME.value.trim()) + "&c=" + cb;
   const sc = document.createElement("script");
   const done = (ok, text) => { sbtn.disabled = false; smsg.textContent = text; sc.remove(); delete window[cb]; if (ok) form.reset(); };
+  const swipe = text => { smsg.textContent = text + " "; const a = document.createElement("a"); a.href = "/swipe/"; a.textContent = "Open the swipe file"; smsg.append(a); };
   window[cb] = r => {
-    if (r && r.result === "success") done(true, "You're in. The next tool comes straight to your inbox.");
-    else done(false, /already subscribed/i.test(r && r.msg || "") ? "You're already on the list." : "That didn't work. Check your email and try again.");
+    if (r && r.result === "success") { done(true, ""); swipe("You're in."); }
+    else if (/already subscribed/i.test(r && r.msg || "")) { done(false, ""); swipe("You're already on the list."); }
+    else done(false, "That didn't work. Check your email and try again.");
   };
   sc.onerror = () => done(false, "That didn't work. Please try again in a minute.");
   sc.src = url; document.body.appendChild(sc);
