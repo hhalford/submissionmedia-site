@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#F7F5F0,#111111);--ink:light-dark(#111111,#F7F5F0);--soft:light-dark(#4a4844,#c9c5bc);
 --card:light-dark(#FFFFFF,#1b1b1b);--deep:light-dark(#EFECE5,#181818);--line:light-dark(#E4E0D8,#2c2b29);
---sig:#F04E12;--sigink:light-dark(#B4380B,#FF7A47);--tint:light-dark(#FFE9E0,#2a1a12)}
+--sig:#6C4BFF;--sigink:light-dark(#4B2FD6,#A797FF);--tint:light-dark(#EEEAFF,#1D1840)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;scroll-behavior:smooth}
@@ -70,7 +70,7 @@ nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
 .prompt{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .phead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line);background:var(--deep)}
 .phead strong{font:600 15px/1.2 Inter,sans-serif}
-.copy{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--sig);color:#111;font:600 15px/1 Inter,sans-serif;cursor:pointer}
+.copy{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--sig);color:#FFFFFF;font:600 15px/1 Inter,sans-serif;cursor:pointer}
 .copy[data-done]{background:var(--ink);color:var(--bg)}
 pre{margin:0;padding:18px;max-height:440px;overflow:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
 .hint{font-size:14px;color:var(--soft);padding:10px 18px 16px}
@@ -83,7 +83,7 @@ pre{margin:0;padding:18px;max-height:440px;overflow:auto;font:14px/1.6 ui-monosp
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:s}
 .step{border-top:3px solid var(--ink);padding-top:16px}
-.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:var(--sig);color:#111;font:800 16px/1 "Bricolage Grotesque",sans-serif;vertical-align:2px}
+.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:var(--sig);color:#FFFFFF;font:800 16px/1 "Bricolage Grotesque",sans-serif;vertical-align:2px}
 .step p{color:var(--soft);margin-top:8px}
 /* signup */
 .signup{display:grid;gap:8px;max-width:420px;margin-top:28px}
@@ -96,7 +96,7 @@ pre{margin:0;padding:18px;max-height:440px;overflow:auto;font:14px/1.6 ui-monosp
 /* teardown band */
 .dark{background:#111111;color:#F7F5F0}
 .dark .lede{color:#c9c5bc}
-.dark .btn.solid{background:var(--sig);color:#111;border-color:var(--sig)}
+.dark .btn.solid{background:var(--sig);color:#FFFFFF;border-color:var(--sig)}
 .dark .btn{border-color:#F7F5F0;color:#F7F5F0}
 .cta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
 .cta ul{margin:0;padding-left:18px;color:#c9c5bc;display:grid;gap:6px}

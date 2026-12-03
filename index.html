@@ -9,22 +9,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F7F5F0;--ink:#111111;--soft:#3D3D3D;--mute:#5C5C5C;--card:#FFFFFF;--deep:#EFECE5;--line:#E4E0D8;--sig:#F04E12;--sigink:#B4380B;--tint:#FFE9E0}
+:root{--bg:#F7F5F0;--ink:#111111;--soft:#3D3D3D;--mute:#5C5C5C;--card:#FFFFFF;--deep:#EFECE5;--line:#E4E0D8;--sig:#6C4BFF;--sigink:#4B2FD6;--tint:#EEEAFF}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
 p{margin:0}
-a{color:var(--sigink)}a:hover{color:#8A2A07}
+a{color:var(--sigink)}a:hover{color:#3F25C2}
 .w{max-width:1120px;margin:0 auto;padding-inline:24px}
 .narrow{max-width:760px;margin:0 auto;padding-inline:24px}
 .sec{padding-block:88px}
 .alt{background:var(--deep);border-block:1px solid var(--line)}
 .eyebrow{color:var(--sigink);font-weight:600;font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--sig);color:#111;text-decoration:none;font-weight:600}
-.btn:hover{color:#111;filter:brightness(.95)}
-.btn.ghost{background:transparent;border:1px solid var(--ink);min-height:44px;padding:0 20px;border-radius:10px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--sig);color:#FFFFFF;text-decoration:none;font-weight:600}
+.btn:hover{color:#FFFFFF;filter:brightness(.92)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);min-height:44px;padding:0 20px;border-radius:10px;font-size:15px}
+.btn.ghost:hover{color:var(--ink);background:var(--tint)}
 .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
 .row{display:flex;flex-wrap:wrap;gap:16px}
@@ -53,7 +54,7 @@ header .w{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-conten
 .when{display:flex;gap:16px}.when b{flex:0 0 96px;color:var(--sigink);font-weight:600}
 /* offer */
 .offer{border:2px solid var(--sig);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:16px;background:var(--card)}
-.pill{background:var(--tint);color:var(--sigink);border:1px solid #F6C3AE;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
+.pill{background:var(--tint);color:var(--sigink);border:1px solid #CFC4FF;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
 /* about */
 .mono{flex:0 1 320px;height:360px;border-radius:20px;background:var(--ink);color:var(--bg);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;gap:14px}
 .mono b{font:800 96px/1 "Bricolage Grotesque",sans-serif}
@@ -203,7 +204,7 @@ const faqs = [
   ["When will I see results?","Packaging changes usually show in the first few videos. Leads build over 60 to 90 days, which is why the minimum is 3 months."],
   ["Who owns the channel and footage?","You do, always."]
 ];
-const tick = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F04E12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+const tick = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6C4BFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
 document.getElementById("steps").innerHTML = steps.map(([t,d,r],i) =>
   `<div class="card step"><div class="n">0${i+1}</div><h3>${esc(t)}</h3><p class="soft" style="font-size:16px">${esc(d)}</p><p style="font-size:15px"><b>Result:</b> ${esc(r)}</p></div>`).join("");
 document.getElementById("included").innerHTML = included.map(t => `<div class="tick">${tick}<span>${esc(t)}</span></div>`).join("");
