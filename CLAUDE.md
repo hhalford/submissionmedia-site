@@ -11,7 +11,7 @@ It is served by GitHub Pages at **https://youtube.submissionmedia.com** (see `CN
 
 ## Files
 - `index.html`: the landing page. Structure follows two pages Henry likes, story-os.ai/launch-room and editoracademy.com/masterclass: an eyebrow line, a result-first headline, a framed proof panel where a sales video will go later, "Book a free call", a proof bar, "Does this sound like you?", his story, the Viewer-to-Client System, the first 90 days, what's included, the offer and guarantee, FAQ, and booking.
-- `tools/index.html`: free AI tools page. Channel Doctor (a copy-paste prompt), four "coming soon" tools, and an on-brand email signup that posts to Mailchimp by JSONP.
+- `tools/index.html`: free AI tools page. five copy-paste prompts (Channel Doctor, Title Machine, Hook Writer, Thumbnail Brief, Repurposer), each in a `prompts` object in the script with one shared copy button handler (`data-p` → `#p-<key>`), plus an on-brand email signup that posts to Mailchimp by JSONP. To add a tool: add a section like the others, a key in `prompts` and a row in `packs`. Every prompt ends with the same "Book a free 20-minute call" line.
 - Both pages are single self-contained HTML files with inline CSS and JS. No build step.
 
 ## Brand
@@ -36,7 +36,7 @@ It is served by GitHub Pages at **https://youtube.submissionmedia.com** (see `CN
 2. Henry needs to **reconnect Google Calendar in Calendly** (Settings → Calendars). Until he does, the booking page says "calendar unavailable" and no Meet links get created.
 3. Calendly shows "Henry (Owner Fanxcel)" and the URL uses `fanxcel`. Henry may want his own name and URL.
 4. Record a 3–5 minute sales video and put it in the hero `.frame`. Add a photo of Henry and real testimonials when he sends them.
-5. Build the coming-soon tools (Title Machine, Hook Writer, Thumbnail Brief, Repurposer) as prompts on /tools.
+5. Done 3 Dec 2026 (branch `tools-v1`): Title Machine, Hook Writer, Thumbnail Brief and Repurposer are live as prompts on /tools once merged.
 6. Content plan: daily Miro-board YouTube videos, 2 reels a day, LinkedIn after 24 Dec. The 64-idea video bank is in the claude.ai doc linked below.
 
 ## Related docs (claude.ai)
