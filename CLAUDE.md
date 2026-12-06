@@ -36,7 +36,8 @@ It is served by GitHub Pages at **https://youtube.submissionmedia.com** (see `CN
   - YouTube description: "I help coaches and business owners turn YouTube videos into clients, with Instagram and a simple sales process doing the rest."
   - Instagram: "YouTube → Instagram → Sales / I turn your videos into clients / Free AI Channel Doctor ↓"
 - "Henry Does YouTube" stays as the name.
-- To roll out: index.html (title, meta, h1, lede, method section, what's included, the first 90 days, FAQ "Do you do Instagram too?", footer), the sales page canvas and the brand kit README. Henry still needs to decide whether Instagram and sales work changes what's in the Full System or its price.
+- Tagline: **"Clicks To Clients"**. It replaces "YouTube for coaches" and "for coaches who sell something" wherever they appear: the sales page header and eyebrow, the bullet on the tools page, and the brand assets.
+- To roll out: index.html (title, meta, eyebrow and footer get the Clicks To Clients tagline, h1, lede, method section, what's included, the first 90 days, FAQ "Do you do Instagram too?", footer), the sales page canvas and the brand kit README. Henry still needs to decide whether Instagram and sales work changes what's in the Full System or its price.
 - Profile picture: Henry's headshot cut out on ultraviolet (#6C4BFF), made on 6 Dec, for YouTube and Instagram.
 
 ## Offer (for copy)
@@ -51,7 +52,7 @@ It is served by GitHub Pages at **https://youtube.submissionmedia.com** (see `CN
 3. Calendly shows "Henry (Owner Fanxcel)" and the URL uses `fanxcel`. Henry may want his own name and URL.
 4. Record a 3–5 minute sales video and put it in the hero `.frame`. Add a photo of Henry and real testimonials when he sends them.
 5. Build the coming-soon tools (Title Machine, Hook Writer, Thumbnail Brief, Repurposer) as prompts on /tools.
-6. Content plan: daily Miro-board YouTube videos, 2 reels a day, LinkedIn after 24 Dec. The 64-idea video bank is in the claude.ai doc linked below.
+6. Content plan: daily YouTube videos were dropped on 6 Dec, and the new posting rhythm isn't decided yet. 2 reels a day, and LinkedIn after 24 Dec. The 64-idea video bank is in the claude.ai doc linked below.
 
 ## Related docs (claude.ai)
 - Competitor scan and 64 video ideas: https://claude.ai/artifact/8C5ZgY7xfb2zHGFMG9FPJo
