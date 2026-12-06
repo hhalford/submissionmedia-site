@@ -18,12 +18,26 @@ It is served by GitHub Pages at **https://youtube.submissionmedia.com** (see `CN
 - Colours: paper `#F7F5F0`, ink `#111111`, accent ultraviolet `#6C4BFF`, accent for small text `#4B2FD6`, tint `#EEEAFF`, line `#E4E0D8`, deep paper `#EFECE5`. Text on the accent is always white. (Orange `#F04E12` was retired on 3 Dec 2026.)
 - Type: Bricolage Grotesque for headings, Inter for body.
 - Motif: a video progress bar (accent fill and a scrubber dot). It's the only pattern.
-- Voice: direct, British spelling, plain words, no hype, "a mate not an agency". Core line: "Views don't pay you. The right viewers do."
+- Voice: direct, British spelling, plain words, no hype, "a mate not an agency". Core lines: "From first view to paying client." and "Views don't pay you. The right viewers do."
 
 ## Integrations
 - Booking: Calendly event "Free YouTube call" (20 min, Google Meet, one required question): https://calendly.com/fanxcel/free-youtube-call
 - Email: Mailchimp audience "Henry Does YouTube". The form action URL is the `MC` constant in `tools/index.html`. There's no double opt-in, and Henry gets an email for each new subscriber.
 - Hosting: GitHub Pages from `main` / root.
+
+## Positioning (new on 6 Dec 2026, not yet rolled out to the pages)
+- Headline: **"From first view to paying client."**
+- Subhead: "I run your YouTube, turn every video into Instagram content, and build the sales process that books the calls. You film once a week."
+- The strategy is YouTube → Instagram → Sales, and YouTube is the main driver. The Viewer-to-Client System keeps its name but becomes three engines:
+  1. **YouTube (the driver):** ideas, packaging and editing, so the right people find you and trust you.
+  2. **Instagram (the amplifier):** reels cut from every video, plus captions and a DM keyword, so you stay in front of them every day.
+  3. **Sales (the closer):** booking page, call script and follow-ups, so attention turns into paying clients.
+- Bios:
+  - YouTube description: "I help coaches and business owners turn YouTube videos into clients, with Instagram and a simple sales process doing the rest."
+  - Instagram: "YouTube → Instagram → Sales / I turn your videos into clients / Free AI Channel Doctor ↓"
+- "Henry Does YouTube" stays as the name.
+- To roll out: index.html (title, meta, h1, lede, method section, what's included, the first 90 days, FAQ "Do you do Instagram too?", footer), the sales page canvas and the brand kit README. Henry still needs to decide whether Instagram and sales work changes what's in the Full System or its price.
+- Profile picture: Henry's headshot cut out on ultraviolet (#6C4BFF), made on 6 Dec, for YouTube and Instagram.
 
 ## Offer (for copy)
 - Full System: done-for-you ideas, packaging, editing and pipeline. 3-month minimum, then 30 days' notice. Two founding spots for January 2027.
