@@ -169,7 +169,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;col
 <section id="book" class="alt"><div class="n" style="padding-block:104px;display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center">
   <h2 style="font-size:clamp(32px,5vw,52px)">Book a free call.</h2>
   <p class="soft" style="font-size:19px">20 minutes on Google Meet. We look at your channel together, I show you three fixes, and if it's a fit I'll explain how working together looks.</p>
-  <a class="btn" id="cal" href="https://calendly.com/fanxcel/free-youtube-call" target="_blank" rel="noopener" style="min-height:58px;padding:0 34px;font-size:18px">Pick a time</a>
+  <a class="btn" id="cal" href="https://calendly.com/henry-submissionmedia/free-youtube-call" target="_blank" rel="noopener" style="min-height:58px;padding:0 34px;font-size:18px">Pick a time</a>
   <p class="small">Not ready? <a href="/tools/">Try the free Channel Doctor prompt</a> first.</p>
 </div></section>
 
@@ -229,6 +229,27 @@ document.getElementById("faqs").innerHTML = faqs.map(([q,a]) => `<details><summa
 const cal = document.getElementById("cal").href;
 document.querySelectorAll("a.book").forEach(a => { a.href = cal; a.target = "_blank"; a.rel = "noopener"; });
 }
+</script>
+<script>
+/* Carry the link tags from YouTube descriptions (utm_*) through to Calendly, so each booking shows which video sent it. */
+(() => {
+  const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  const here = new URLSearchParams(location.search);
+  let tags = new URLSearchParams();
+  keys.forEach(k => here.get(k) && tags.set(k, here.get(k)));
+  try {
+    if ([...tags].length) sessionStorage.setItem("hdy_utm", tags.toString());
+    else tags = new URLSearchParams(sessionStorage.getItem("hdy_utm") || "");
+  } catch (e) {}
+  if (![...tags].length) return;
+  document.querySelectorAll("a[href]").forEach(a => {
+    const u = new URL(a.href, location.href);
+    const otherPage = u.hostname === location.hostname && u.pathname !== location.pathname;
+    if (u.hostname !== "calendly.com" && !otherPage) return;
+    tags.forEach((v, k) => u.searchParams.has(k) || u.searchParams.set(k, v));
+    a.href = u.href;
+  });
+})();
 </script>
 </body>
 </html>

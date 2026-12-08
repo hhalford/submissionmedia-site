@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Coach's Title and Thumbnail Swipe File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Swipe file: same brand and CSS as /tools, plus tables. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F5F0,#111111);--ink:light-dark(#111111,#F7F5F0);--soft:light-dark(#4a4844,#c9c5bc);
+--card:light-dark(#FFFFFF,#1b1b1b);--deep:light-dark(#EFECE5,#181818);--line:light-dark(#E4E0D8,#2c2b29);
+--sig:#6C4BFF;--sigink:light-dark(#4B2FD6,#A797FF);--tint:light-dark(#EEEAFF,#1D1840)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.copy:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.bar{position:relative;height:6px;border-radius:6px;background:var(--line)}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--sig)}
+.bar i::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 3px var(--bg)}
+/* header */
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.mark{font:800 22px/1 "Bricolage Grotesque",sans-serif;text-decoration:none;display:inline-block}
+.mark .bar{margin-top:8px;height:4px}.mark .bar i{width:62%}.mark .bar i::after{width:10px;height:10px;margin-top:-5px;right:-5px}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:500}
+nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:clamp(28px,5vw,64px)}
+.lede{font-size:18px;color:var(--soft);margin:20px 0 28px;max-width:34em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--soft);margin-top:16px}
+/* report card */
+.report{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(17,17,17,.35)}
+.rtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font:600 13px/1 Inter,sans-serif;background:var(--tint);color:var(--sigink);padding:7px 11px;border-radius:999px}
+.rtitle{font:800 20px/1.1 "Bricolage Grotesque",sans-serif}
+.verdict{font-size:15px;border-left:3px solid var(--sig);padding-left:12px;margin-bottom:16px}
+.rlabel{font:600 13px/1 Inter,sans-serif;color:var(--soft);margin:14px 0 8px}
+.vid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.vid b{font-weight:600}.vid span{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px}
+.vid .bar{grid-column:1/-1;height:4px;margin-top:4px}.vid .bar i::after{display:none}
+.swap{display:grid;gap:6px;font-size:15px;background:var(--deep);border-radius:12px;padding:12px 14px}
+.swap s{color:var(--soft)}.swap strong{font-weight:600}
+.small{font-size:13px;color:var(--soft);margin-top:12px}
+/* tool section */
+.tool{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,48px);align-items:start}
+.tool .lede{margin:14px 0 22px}
+.io{display:grid;gap:14px}
+.io div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.io h3{font-size:17px;margin-bottom:8px}
+.io ul{margin:0;padding-left:18px;color:var(--soft)}
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line);background:var(--deep)}
+.phead strong{font:600 15px/1.2 Inter,sans-serif}
+.copy{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--sig);color:#FFFFFF;font:600 15px/1 Inter,sans-serif;cursor:pointer}
+.copy[data-done]{background:var(--ink);color:var(--bg)}
+pre{margin:0;padding:18px;max-height:440px;overflow:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.hint{font-size:14px;color:var(--soft);padding:10px 18px 16px}
+/* shelf */
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pack .bar{height:4px}.pack .bar i::after{display:none}
+.pack p{color:var(--soft);font-size:15px}
+.go{margin-top:auto;align-self:flex-start;font-weight:600;color:var(--sigink);text-underline-offset:3px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:s}
+.step{border-top:3px solid var(--ink);padding-top:16px}
+.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:var(--sig);color:#FFFFFF;font:800 16px/1 "Bricolage Grotesque",sans-serif;vertical-align:2px}
+.step p{color:var(--soft);margin-top:8px}
+/* signup */
+.signup{display:grid;gap:8px;max-width:420px;margin-top:28px}
+.signup label{font-weight:600;font-size:15px}
+.signup input{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif}
+.signup input:focus-visible{outline:3px solid var(--sig);outline-offset:1px}
+.signup .btn{margin-top:8px;justify-self:start}
+.signup .msg{font-size:15px;min-height:1.4em}
+.hp{position:absolute;left:-5000px}
+/* teardown band */
+.dark{background:#111111;color:#F7F5F0}
+.dark .lede{color:#c9c5bc}
+.dark .btn.solid{background:var(--sig);color:#FFFFFF;border-color:var(--sig)}
+.dark .btn{border-color:#F7F5F0;color:#F7F5F0}
+.cta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
+.cta ul{margin:0;padding-left:18px;color:#c9c5bc;display:grid;gap:6px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+@media (max-width:900px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.hero,.tool,.cta{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.shelf{grid-template-columns:minmax(0,1fr)}nav{display:none}.report{padding:16px}}
+
+.doc{max-width:860px}
+.doc h2{margin:48px 0 12px}.doc h3{margin:28px 0 10px}
+.doc p{margin:0 0 14px;color:var(--soft)}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--deep)}tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500;width:50%}
+ol.rules{padding-left:20px;display:grid;gap:8px}ul.check{list-style:none;padding:0;display:grid;gap:8px}
+ul.check li::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid var(--sig);border-radius:4px;margin-right:10px;vertical-align:-2px}
+@media (max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 14px;width:auto}}
+</style>
+</head>
+<body>
+<div class="band" style="padding-bottom:0">
+<div class="wrap">
+<header>
+  <a class="mark" href="/" aria-label="Henry Does YouTube home">Henry Does YouTube<div class="bar"><i></i></div></a>
+  <nav><a href="#titles">Titles</a><a href="#thumbnails">Thumbnails</a><a href="/tools/">Free tools</a><a href="/#book">Book a call</a></nav>
+</header>
+</div>
+</div>
+<main class="band"><div class="wrap doc">
+  <h1>The Coach's Title and Thumbnail Swipe File</h1>
+  <p class="lede">40 title formats and 10 thumbnail layouts that work for coaches. Pick a format, fill the blanks with the exact words your clients use, and write the title and thumbnail before you film anything.</p>
+  <h2>Three rules before you start</h2>
+  <ol class="rules">
+    <li><b>Write it like a text to a mate, not a headline.</b> Sentence case, plain words, no clickbait you can't back up.</li>
+    <li><b>The title and thumbnail should say different things.</b> The title gives the promise; the thumbnail gives the feeling or the proof. If they repeat each other, you've wasted half your packaging.</li>
+    <li><b>One video, one idea.</b> If you can't say what the video is about in one sentence, the viewer can't either.</li>
+  </ol>
+  <h2 id="titles">40 title formats</h2>
+  <p>Swap the bits in [brackets] for your niche. The examples are for fitness, BJJ and coaching, but the shapes work anywhere.</p>
+  <h3>Mistakes and myths</h3><div class="scroll"><table class="stack"><thead><tr><th>Format</th><th>Example</th></tr></thead><tbody><tr><td>The [number] [topic] mistakes keeping [audience] stuck</td><td>The 3 fat loss mistakes keeping busy dads stuck</td></tr><tr><td>Stop [common habit] (do this instead)</td><td>Stop doing cardio to lose fat (do this instead)</td></tr><tr><td>Why [common approach] isn&#x27;t working for you</td><td>Why tracking calories isn&#x27;t working for you</td></tr><tr><td>[Popular advice] is ruining your [result]</td><td>Eating clean is ruining your fat loss</td></tr><tr><td>I was wrong about [topic]</td><td>I was wrong about training to failure</td></tr><tr><td>The truth about [topic] after [age]</td><td>The truth about building muscle after 40</td></tr><tr><td>You don&#x27;t need [what everyone sells], you need [your idea]</td><td>You don&#x27;t need more willpower, you need a system</td></tr><tr><td>Everything I&#x27;d stop doing if I started [goal] again</td><td>Everything I&#x27;d stop doing if I started jiu-jitsu again</td></tr></tbody></table></div><h3>Story and proof</h3><div class="scroll"><table class="stack"><thead><tr><th>Format</th><th>Example</th></tr></thead><tbody><tr><td>How [client] [result] in [time] (without [sacrifice])</td><td>How Dave lost 12kg in 16 weeks without giving up beer</td></tr><tr><td>I tried [method] for [time]. Here&#x27;s what happened</td><td>I trained like a pro fighter for 30 days</td></tr><tr><td>What [number] clients taught me about [topic]</td><td>What 200 clients taught me about losing belly fat</td></tr><tr><td>From [before] to [after]: [client]&#x27;s full plan</td><td>From never running to a 10k: Sarah&#x27;s full plan</td></tr><tr><td>Watch me fix a [audience member]&#x27;s [problem]</td><td>Watch me fix a white belt&#x27;s guard in 10 minutes</td></tr><tr><td>The exact [plan] that got [client] [result]</td><td>The exact week of meals that got Tom to 15% body fat</td></tr><tr><td>I [did the hard thing] so you don&#x27;t have to</td><td>I ate like a bodybuilder for a week so you don&#x27;t have to</td></tr><tr><td>Reacting to [audience]&#x27;s [thing]</td><td>Reacting to my clients&#x27; food diaries</td></tr></tbody></table></div><h3>How-to with a twist</h3><div class="scroll"><table class="stack"><thead><tr><th>Format</th><th>Example</th></tr></thead><tbody><tr><td>How to [result] when you [constraint]</td><td>How to lose fat when you work 60 hours a week</td></tr><tr><td>The lazy way to [result]</td><td>The lazy way to hit your protein every day</td></tr><tr><td>[Result] in [short time] a day</td><td>Build muscle in 30 minutes a day</td></tr><tr><td>How I&#x27;d [result] if I started from zero</td><td>How I&#x27;d get my first stripe if I started BJJ today</td></tr><tr><td>Do this before [common moment]</td><td>Do this before your next training session</td></tr><tr><td>The only [number] [things] you need for [result]</td><td>The only 4 exercises you need to build muscle at home</td></tr><tr><td>[Result] without [thing they hate]</td><td>Lose 10kg without counting a single calorie</td></tr><tr><td>A full [day or week] of [doing X] as [audience]</td><td>A full day of eating as a busy mum losing weight</td></tr></tbody></table></div><h3>Calling out one person</h3><div class="scroll"><table class="stack"><thead><tr><th>Format</th><th>Example</th></tr></thead><tbody><tr><td>If you&#x27;re over [age] and [problem], watch this</td><td>If you&#x27;re over 40 and can&#x27;t shift belly fat, watch this</td></tr><tr><td>[Audience], stop doing this</td><td>White belts, stop doing this</td></tr><tr><td>The [topic] plan for [very specific person]</td><td>The training plan for dads with no time</td></tr><tr><td>[Number] signs you&#x27;re [problem]</td><td>5 signs you&#x27;re under-eating, not over-eating</td></tr><tr><td>What [audience] get wrong about [topic]</td><td>What shift workers get wrong about fat loss</td></tr><tr><td>Every [audience] needs to hear this</td><td>Every new coach needs to hear this</td></tr><tr><td>[Option A] vs [option B]: which actually [result]?</td><td>Home workouts vs the gym: which actually burns more fat?</td></tr><tr><td>Your first [time period] of [goal], explained simply</td><td>Your first 90 days of jiu-jitsu, explained simply</td></tr></tbody></table></div><h3>Opinion and contrarian</h3><div class="scroll"><table class="stack"><thead><tr><th>Format</th><th>Example</th></tr></thead><tbody><tr><td>Unpopular opinion: [belief]</td><td>Unpopular opinion: you don&#x27;t need a meal plan</td></tr><tr><td>[Popular thing] is overrated</td><td>Supplements are overrated. Here&#x27;s what actually works</td></tr><tr><td>Why I don&#x27;t [common practice] with my clients</td><td>Why I don&#x27;t give my clients meal plans</td></tr><tr><td>[Popular method] vs what actually works</td><td>Strict dieting vs what actually works</td></tr><tr><td>What the [industry] won&#x27;t tell you about [topic]</td><td>What the fitness industry won&#x27;t tell you about fat loss</td></tr><tr><td>I&#x27;d never [do X] again</td><td>I&#x27;d never do a 12-week shred again</td></tr><tr><td>Is [thing] actually worth it?</td><td>Is online coaching actually worth the money?</td></tr><tr><td>Hot take: [belief]</td><td>Hot take: most people should train less</td></tr></tbody></table></div>
+  <h2 id="thumbnails">10 thumbnail layouts</h2>
+  <p>Every thumbnail should read at the size of a thumbnail on a phone. Three or four words at most, one thing to look at, and strong contrast.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Layout</th><th>What's in it</th><th>Use it for</th></tr></thead><tbody><tr><td>Before and after</td><td>The frame split in two, an arrow between</td><td>Client stories, transformations</td></tr><tr><td>Face and three words</td><td>Your face showing the emotion of the video, plus three words that don&#x27;t repeat the title</td><td>Opinion and mistake videos</td></tr><tr><td>The big number</td><td>One number filling half the frame (-12kg, 90 days, 3x), your face small</td><td>Results and challenges</td></tr><tr><td>Wrong vs right</td><td>Two images side by side with a cross and a tick</td><td>Mistakes, technique fixes</td></tr><tr><td>The object</td><td>One prop up close (a plate, a belt, a scale) with a circle or arrow on the detail</td><td>Explainers about one thing</td></tr><tr><td>The reaction</td><td>The thing you&#x27;re reacting to in the background, your face in a corner</td><td>Reaction and review videos</td></tr><tr><td>The real message</td><td>A real client DM or note, used with permission, cropped big</td><td>Client results, objections</td></tr><tr><td>The list peek</td><td>A numbered list with item 1 visible and the rest blurred</td><td>List and step videos</td></tr><tr><td>The graph</td><td>One simple line going up or down, with your face</td><td>Progress over time</td></tr><tr><td>The situation</td><td>You in the moment (the 6am alarm, the office desk, the car) with two or three words</td><td>&quot;When you [constraint]&quot; videos</td></tr></tbody></table></div>
+  <h2>The 5-second check before you publish</h2>
+  <ul class="check">
+    <li>Could a stranger say what the video is about from the thumbnail in one second?</li>
+    <li>Do the title and thumbnail each add something the other doesn't?</li>
+    <li>Do the first 15 seconds deliver what the title promised?</li>
+    <li>Is there one clear next step at the end, not three?</li>
+    <li>Would your ideal client click this, not just anyone?</li>
+  </ul>
+  <p style="margin-top:28px">Want an AI to write the titles for you? <a href="/tools/">Title Machine and Thumbnail Brief are free on the tools page.</a></p>
+</div></main>
+<section class="band dark">
+<div class="wrap cta">
+  <div>
+    <h2>Want me to look at your channel?</h2>
+    <p class="lede" style="margin:16px 0 24px">On a free 20-minute call we look at your channel together and I show you three fixes across your ideas, packaging and the route from viewer to client.</p>
+    <div class="ctas"><a class="btn solid" href="/#book">Book a free call</a></div>
+  </div>
+  <ul><li>For coaches and business owners who sell something</li><li>Specific to your channel, not a template</li><li>No hard sell</li></ul>
+</div>
+</section>
+<div class="band" style="padding-block:28px">
+<footer class="wrap"><span>Henry Does YouTube, by Henry Halford</span><span>Free tools for turning YouTube views into clients</span></footer>
+</div>
+<script>
+/* Carry the link tags from YouTube descriptions (utm_*) through to Calendly, so each booking shows which video sent it. */
+(() => {
+  const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  const here = new URLSearchParams(location.search);
+  let tags = new URLSearchParams();
+  keys.forEach(k => here.get(k) && tags.set(k, here.get(k)));
+  try {
+    if ([...tags].length) sessionStorage.setItem("hdy_utm", tags.toString());
+    else tags = new URLSearchParams(sessionStorage.getItem("hdy_utm") || "");
+  } catch (e) {}
+  if (![...tags].length) return;
+  document.querySelectorAll("a[href]").forEach(a => {
+    const u = new URL(a.href, location.href);
+    const otherPage = u.hostname === location.hostname && u.pathname !== location.pathname;
+    if (u.hostname !== "calendly.com" && !otherPage) return;
+    tags.forEach((v, k) => u.searchParams.has(k) || u.searchParams.set(k, v));
+    a.href = u.href;
+  });
+})();
+</script>
+</body>
+</html>

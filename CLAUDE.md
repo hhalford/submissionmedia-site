@@ -11,8 +11,9 @@ It is served by GitHub Pages at **https://youtube.submissionmedia.com** (see `CN
 
 ## Files
 - `index.html`: the landing page. Structure follows two pages Henry likes, story-os.ai/launch-room and editoracademy.com/masterclass: an eyebrow line, a result-first headline, a framed proof panel where a sales video will go later, "Book a free call", a proof bar, "Does this sound like you?", his story, the Viewer-to-Client System, the first 90 days, what's included, the offer and guarantee, FAQ, and booking.
-- `tools/index.html`: free AI tools page. Channel Doctor (a copy-paste prompt), four "coming soon" tools, and an on-brand email signup that posts to Mailchimp by JSONP.
-- Both pages are single self-contained HTML files with inline CSS and JS. No build step.
+- `tools/index.html`: free AI tools page. five copy-paste prompts (Channel Doctor, Title Machine, Hook Writer, Thumbnail Brief, Repurposer), each in a `prompts` object in the script with one shared copy button handler (`data-p` → `#p-<key>`), plus an on-brand email signup that posts to Mailchimp by JSONP. To add a tool: add a section like the others, a key in `prompts` and a row in `packs`. Every prompt ends with the same "Book a free 20-minute call" line.
+- `swipe/index.html`: the Coach's Title and Thumbnail Swipe File (40 title formats, 10 thumbnail layouts), the email magnet. It's `noindex` and not in the nav: the /tools signup reveals the link after a successful signup, and welcome email 1 links to it. Same CSS as /tools.
+- All pages are single self-contained HTML files with inline CSS and JS. No build step.
 
 ## Brand
 - Colours: paper `#F7F5F0`, ink `#111111`, accent ultraviolet `#6C4BFF`, accent for small text `#4B2FD6`, tint `#EEEAFF`, line `#E4E0D8`, deep paper `#EFECE5`. Text on the accent is always white. (Orange `#F04E12` was retired on 3 Dec 2026.)
@@ -21,9 +22,10 @@ It is served by GitHub Pages at **https://youtube.submissionmedia.com** (see `CN
 - Voice: direct, British spelling, plain words, no hype, "a mate not an agency". Core lines: "From first view to paying client." and "Views don't pay you. The right viewers do."
 
 ## Integrations
-- Booking: Calendly event "Free YouTube call" (20 min, Google Meet, one required question): https://calendly.com/fanxcel/free-youtube-call
+- Booking: Calendly event "Free YouTube call" (20 min, Google Meet, one required question "What do you sell?"): https://calendly.com/henry-submissionmedia/free-youtube-call. Made 6 Dec 2026 on the `henry-submissionmedia` account, which has Google Calendar connected and shows "Henry Halford". Don't change that account's URL: Submission Media links use it. The old `calendly.com/fanxcel/...` link is dead ("calendar unavailable"); leave that account alone.
 - Email: Mailchimp audience "Henry Does YouTube". The form action URL is the `MC` constant in `tools/index.html`. There's no double opt-in, and Henry gets an email for each new subscriber.
 - Hosting: GitHub Pages from `main` / root.
+- Link tags (added 6 Dec 2026, on `tools-v1`): every YouTube description link carries `?utm_source=youtube&utm_content=vNN`, where NN is the video number. A script at the bottom of each page copies any `utm_*` tags onto the Calendly links and onto links to the other pages, and keeps them for the tab (sessionStorage), so each Calendly booking shows which video sent it. There are no site analytics: the DNS record is grey-cloud and no beacon is on the pages, so page visits aren't counted anywhere yet.
 
 ## Positioning (new on 6 Dec 2026, not yet rolled out to the pages)
 - Headline: **"From first view to paying client."**
@@ -48,10 +50,10 @@ It is served by GitHub Pages at **https://youtube.submissionmedia.com** (see `CN
 
 ## Open items
 1. Done 3 Dec 2026: the site is live over HTTPS and Enforce HTTPS is on. The copy button and Mailchimp signup were tested on the live /tools page.
-2. Henry needs to **reconnect Google Calendar in Calendly** (Settings → Calendars). Until he does, the booking page says "calendar unavailable" and no Meet links get created.
-3. Calendly shows "Henry (Owner Fanxcel)" and the URL uses `fanxcel`. Henry may want his own name and URL.
+2. Done 6 Dec 2026, live 8 Dec: the booking button points at the working `henry-submissionmedia` event.
+3. Done 6 Dec 2026: the booking page shows "Henry Halford", not Fanxcel.
 4. Record a 3–5 minute sales video and put it in the hero `.frame`. Add a photo of Henry and real testimonials when he sends them.
-5. Build the coming-soon tools (Title Machine, Hook Writer, Thumbnail Brief, Repurposer) as prompts on /tools.
+5. Done 8 Dec 2026 (merged from `tools-v1`): Title Machine, Hook Writer, Thumbnail Brief and Repurposer are live as prompts on /tools, and /swipe/ is live.
 6. Content plan: daily YouTube videos were dropped on 6 Dec, and the new posting rhythm isn't decided yet. 2 reels a day, and LinkedIn after 24 Dec. The 64-idea video bank is in the claude.ai doc linked below.
 
 ## Related docs (claude.ai)
