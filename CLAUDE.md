@@ -22,9 +22,10 @@ It is served by GitHub Pages at **https://youtube.submissionmedia.com** (see `CN
 - Voice: direct, British spelling, plain words, no hype, "a mate not an agency". Core line: "Views don't pay you. The right viewers do."
 
 ## Integrations
-- Booking: Calendly event "Free YouTube call" (20 min, Google Meet, one required question): https://calendly.com/fanxcel/free-youtube-call
+- Booking: Calendly event "Free YouTube call" (20 min, Google Meet, one required question "What do you sell?"): https://calendly.com/henry-submissionmedia/free-youtube-call. Made 6 Dec 2026 on the `henry-submissionmedia` account, which has Google Calendar connected and shows "Henry Halford". Don't change that account's URL: Submission Media links use it. The old `calendly.com/fanxcel/...` link is dead ("calendar unavailable"); leave that account alone.
 - Email: Mailchimp audience "Henry Does YouTube". The form action URL is the `MC` constant in `tools/index.html`. There's no double opt-in, and Henry gets an email for each new subscriber.
 - Hosting: GitHub Pages from `main` / root.
+- Link tags (added 6 Dec 2026, on `tools-v1`): every YouTube description link carries `?utm_source=youtube&utm_content=vNN`, where NN is the video number. A script at the bottom of each page copies any `utm_*` tags onto the Calendly links and onto links to the other pages, and keeps them for the tab (sessionStorage), so each Calendly booking shows which video sent it. There are no site analytics: the DNS record is grey-cloud and no beacon is on the pages, so page visits aren't counted anywhere yet.
 
 ## Offer (for copy)
 - Full System: done-for-you ideas, packaging, editing and pipeline. 3-month minimum, then 30 days' notice. Two founding spots for January 2027.
@@ -34,8 +35,8 @@ It is served by GitHub Pages at **https://youtube.submissionmedia.com** (see `CN
 
 ## Open items
 1. Done 3 Dec 2026: the site is live over HTTPS and Enforce HTTPS is on. The copy button and Mailchimp signup were tested on the live /tools page.
-2. Henry needs to **reconnect Google Calendar in Calendly** (Settings → Calendars). Until he does, the booking page says "calendar unavailable" and no Meet links get created.
-3. Calendly shows "Henry (Owner Fanxcel)" and the URL uses `fanxcel`. Henry may want his own name and URL.
+2. Done 6 Dec 2026 (on `tools-v1`): the booking button now points at the working `henry-submissionmedia` event. It goes live when `tools-v1` is merged into `main` and pushed.
+3. Done 6 Dec 2026: the booking page shows "Henry Halford", not Fanxcel.
 4. Record a 3–5 minute sales video and put it in the hero `.frame`. Add a photo of Henry and real testimonials when he sends them.
 5. Done 3 Dec 2026 (branch `tools-v1`): Title Machine, Hook Writer, Thumbnail Brief and Repurposer are live as prompts on /tools once merged.
 6. Content plan: daily Miro-board YouTube videos, 2 reels a day, LinkedIn after 24 Dec. The 64-idea video bank is in the claude.ai doc linked below.

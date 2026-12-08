@@ -162,5 +162,26 @@ ul.check li::before{content:"";display:inline-block;width:14px;height:14px;borde
 <div class="band" style="padding-block:28px">
 <footer class="wrap"><span>Henry Does YouTube, by Henry Halford</span><span>Free tools for turning YouTube views into clients</span></footer>
 </div>
+<script>
+/* Carry the link tags from YouTube descriptions (utm_*) through to Calendly, so each booking shows which video sent it. */
+(() => {
+  const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  const here = new URLSearchParams(location.search);
+  let tags = new URLSearchParams();
+  keys.forEach(k => here.get(k) && tags.set(k, here.get(k)));
+  try {
+    if ([...tags].length) sessionStorage.setItem("hdy_utm", tags.toString());
+    else tags = new URLSearchParams(sessionStorage.getItem("hdy_utm") || "");
+  } catch (e) {}
+  if (![...tags].length) return;
+  document.querySelectorAll("a[href]").forEach(a => {
+    const u = new URL(a.href, location.href);
+    const otherPage = u.hostname === location.hostname && u.pathname !== location.pathname;
+    if (u.hostname !== "calendly.com" && !otherPage) return;
+    tags.forEach((v, k) => u.searchParams.has(k) || u.searchParams.set(k, v));
+    a.href = u.href;
+  });
+})();
+</script>
 </body>
 </html>
