@@ -93,6 +93,7 @@ pre{margin:0;padding:18px;max-height:440px;overflow:auto;font:14px/1.6 ui-monosp
 .signup .btn{margin-top:8px;justify-self:start}
 .signup .msg{font-size:15px;min-height:1.4em}
 .hp{position:absolute;left:-5000px}
+.gate{padding:22px 18px}.gate h3{margin-bottom:8px}.gate p{color:var(--soft)}.gate .signup{margin-top:18px}
 /* teardown band */
 .dark{background:#111111;color:#F7F5F0}
 .dark .lede{color:#c9c5bc}
@@ -118,7 +119,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 <section class="hero" id="top">
   <div>
     <h1>Free AI tools that show you which videos bring clients</h1>
-    <p class="lede">Each tool comes from one of my videos. Copy it, paste it into ChatGPT or Claude, and get straight answers about your own channel. No signup needed.</p>
+    <p class="lede">Each tool comes from one of my videos. Copy it, paste it into ChatGPT or Claude, and get straight answers about your own channel. Channel Doctor asks for your email first. The other four are open.</p>
     <div class="ctas">
       <a class="btn solid" href="#doctor">Get Channel Doctor</a>
       <a class="btn" href="#tools">See all five tools</a>
@@ -159,7 +160,20 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
     </div>
   </div>
 
-  <div class="prompt">
+  <div class="prompt gate" id="dgate">
+    <h3>Get the Channel Doctor prompt</h3>
+    <p>Leave your email and the prompt opens right here. You'll also get every new tool the day it's out, and The Breakdown every Tuesday. Unsubscribe any time.</p>
+    <form class="signup" id="dform" novalidate>
+      <label for="dfname">First name</label>
+      <input id="dfname" name="FNAME" autocomplete="given-name" placeholder="Your first name">
+      <label for="demail">Email</label>
+      <input id="demail" name="EMAIL" type="email" autocomplete="email" required placeholder="you@example.com">
+      <div class="hp" aria-hidden="true"><label for="dhp">Leave this empty</label><input id="dhp" name="b_dab6b84a9b86720eb3276690e_98b17ef0c0" type="text" tabindex="-1" autocomplete="off" value=""></div>
+      <button class="btn solid" type="submit" id="dbtn">Get Channel Doctor</button>
+      <p class="msg" id="dmsg" role="status"></p>
+    </form>
+  </div>
+  <div class="prompt" id="dprompt" hidden>
     <div class="phead"><strong>The prompt</strong><button class="copy" data-p="doctor" type="button">Copy prompt</button></div>
     <pre id="p-doctor"></pre>
     <p class="hint" id="h-doctor">Fill in the bits in [brackets] before you send it. Tip: copy your titles and views from YouTube Studio's Content tab.</p>
@@ -267,7 +281,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 <div class="wrap">
   <h2>How it works</h2>
   <div class="steps">
-    <div class="step"><h3>Copy the prompt</h3><p>Hit Copy on the tool you want. It's free and needs no signup.</p></div>
+    <div class="step"><h3>Copy the prompt</h3><p>Hit Copy on the tool you want. They're all free. Channel Doctor asks for your email first.</p></div>
     <div class="step"><h3>Paste it into your AI</h3><p>Open ChatGPT, Claude or Gemini and paste it into a new chat.</p></div>
     <div class="step"><h3>Fill in your details</h3><p>Swap the [brackets] for your own offer and videos, then send. Answers take about a minute.</p></div>
   </div>
@@ -466,7 +480,19 @@ const packs = [
 ];
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-for (const k in prompts) document.getElementById("p-" + k).textContent = prompts[k];
+for (const k in prompts) if (k !== "doctor") document.getElementById("p-" + k).textContent = prompts[k];
+
+// Channel Doctor opens after either signup form, and for anyone coming from Henry's emails (already on the list).
+// shortcut: the prompt is still in this file's source, so it's a soft gate; move it to email delivery if people get round it.
+const openDoctor = () => {
+  document.getElementById("p-doctor").textContent = prompts.doctor;
+  document.getElementById("dgate").hidden = true;
+  document.getElementById("dprompt").hidden = false;
+  try { localStorage.setItem("hdy_doctor", "1"); } catch (e) {}
+};
+let onList = new URLSearchParams(location.search).get("utm_source") === "email";
+try { onList = onList || localStorage.getItem("hdy_doctor") === "1"; } catch (e) {}
+if (onList) openDoctor();
 document.getElementById("vids").innerHTML = vids.map(([t, v, w]) =>
   `<div class="vid"><b>${esc(t)}</b><span>${esc(v)} views</span><div class="bar"><i style="width:${w}%"></i></div></div>`).join("");
 document.getElementById("shelf").innerHTML = packs.map(([k, n, d]) =>
@@ -488,12 +514,13 @@ document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", 
 
 // Mailchimp signup (JSONP, so it works on a static site)
 const MC = "https://gmail.us1.list-manage.com/subscribe/post?u=dab6b84a9b86720eb3276690e&id=98b17ef0c0&f_id=00e3c3e1f0"; // Henry Does YouTube audience
-const form = document.getElementById("signup"), smsg = document.getElementById("smsg"), sbtn = document.getElementById("sbtn");
+document.querySelectorAll("form.signup").forEach(form => {
+const smsg = form.querySelector(".msg"), sbtn = form.querySelector("button"), hp = form.querySelector(".hp input");
 form.addEventListener("submit", e => {
   e.preventDefault();
   const email = form.EMAIL.value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { smsg.textContent = "Please enter a valid email address."; return; }
-  if (document.getElementById("hp").value) return;
+  if (hp.value) { form.reset(); smsg.textContent = "You're in."; return; }
   if (!MC) { smsg.textContent = "Signups open very soon. Check back in a day or two."; return; }
   sbtn.disabled = true; smsg.textContent = "Adding you...";
   const cb = "mc" + Date.now();
@@ -501,13 +528,18 @@ form.addEventListener("submit", e => {
   const sc = document.createElement("script");
   const done = (ok, text) => { sbtn.disabled = false; smsg.textContent = text; sc.remove(); delete window[cb]; if (ok) form.reset(); };
   const swipe = text => { smsg.textContent = text + " "; const a = document.createElement("a"); a.href = "/swipe/"; a.textContent = "Open the swipe file"; smsg.append(a); };
+  const joined = text => {
+    swipe(text); openDoctor();
+    if (form.id === "dform") document.querySelector('.copy[data-p="doctor"]').focus();
+  };
   window[cb] = r => {
-    if (r && r.result === "success") { done(true, ""); swipe("You're in."); }
-    else if (/already subscribed/i.test(r && r.msg || "")) { done(false, ""); swipe("You're already on the list."); }
+    if (r && r.result === "success") { done(true, ""); joined("You're in."); }
+    else if (/already subscribed/i.test(r && r.msg || "")) { done(false, ""); joined("You're already on the list."); }
     else done(false, "That didn't work. Check your email and try again.");
   };
-  sc.onerror = () => done(false, "That didn't work. Please try again in a minute.");
+  sc.onerror = () => done(false, "That didn't work. If you use an ad blocker, pause it and try again.");
   sc.src = url; document.body.appendChild(sc);
+});
 });
 }
 </script>
