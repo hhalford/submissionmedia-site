@@ -3,253 +3,907 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Henry Does YouTube | YouTube that brings you clients</title>
-<meta name="description" content="Done-for-you YouTube for coaches, consultants and business owners: ideas, packaging, editing and the route from video to booked call.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Henry Does YouTube | YouTube for businesses that want clients</title>
+<meta name="description" content="I break down what works on YouTube, then I do it for your channel: ideas, titles and thumbnails, editing, Shorts and the route from video to booked call. For coaches, consultants and anyone with an offer to sell.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtube.submissionmedia.com/">
+<meta property="og:title" content="Henry Does YouTube: I break down what works, then I do it for your channel">
+<meta property="og:description" content="Ideas, titles and thumbnails, editing, Shorts and the route from video to booked call. Book a free 20-minute call.">
+<meta property="og:image" content="https://youtube.submissionmedia.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function (d) {
+  var h = d.documentElement;
+  h.classList.add("js");
+  try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) h.classList.add("motion"); } catch (e) {}
+  var H = window.HDY = {};
+  H.settled = function () {
+    var S = window.ScrollTrigger;
+    if (!S) return true;
+    return S.getAll().every(function (t) { var tw = t.getTween && t.getTween(); return !tw || !tw.isActive(); });
+  };
+  var lw = 0, lh = 0;
+  H.vh = function () {
+    var p = d.getElementById("vh-probe"), w = innerWidth, ht = p && p.offsetHeight;
+    if (!ht) return;
+    // phones: the address bar sliding in or out is a height-only change; ignore it so the board doesn't jump
+    if (lh && w === lw && Math.abs(ht - lh) < 160 && matchMedia("(pointer:coarse)").matches) return;
+    lw = w; lh = ht;
+    h.style.setProperty("--stage-h", ht + "px");
+  };
+  addEventListener("resize", function () { H.vh(); });
+  addEventListener("load", function () {
+    setTimeout(function () {
+      if (!H.board) h.classList.add("board-off");
+      if (!H.funnel) h.classList.add("funnel-off");
+      if (!H.page) h.classList.add("fade-off");
+      if (!H.days) h.classList.add("days-off");
+    }, 2000);
+  });
+})(document);
+</script>
 <style>
-:root{--bg:#F7F5F0;--ink:#111111;--soft:#3D3D3D;--mute:#5C5C5C;--card:#FFFFFF;--deep:#EFECE5;--line:#E4E0D8;--sig:#6C4BFF;--sigink:#4B2FD6;--tint:#EEEAFF}
+@font-face{font-family:"Bricolage Grotesque";src:url(/assets/fonts/bricolage-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Caveat;src:url(/assets/fonts/caveat-notes.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Bricolage fallback";src:local("Arial");size-adjust:104.95%;ascent-override:88.61%;descent-override:25.73%;line-gap-override:0%}
+@font-face{font-family:"Inter fallback";src:local("Arial");size-adjust:107.4%;ascent-override:90.32%;descent-override:22.35%;line-gap-override:0%}
+:root{--paper:#F7F5F0;--ink:#111111;--soft:#3A3833;--mute:#5F5B53;--card:#FFFFFF;--deep:#EFECE5;--line:#E4E0D8;--uv:#6C4BFF;--uvi:#4B2FD6;--tint:#EEEAFF;
+  --head:"Bricolage Grotesque","Bricolage fallback",Arial,sans-serif;--body:Inter,"Inter fallback",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
-p{margin:0}
-a{color:var(--sigink)}a:hover{color:#3F25C2}
-.w{max-width:1120px;margin:0 auto;padding-inline:24px}
-.n{max-width:760px;margin:0 auto;padding-inline:24px}
-.sec{padding-block:88px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p,ul,ol{margin:0}
+a{color:var(--uvi)}a:hover{color:#3F25C2}
+em{font-style:normal;color:var(--uv)}
+#vh-probe{position:fixed;top:0;bottom:0;left:0;width:0;visibility:hidden;pointer-events:none}
+.w{max-width:1120px;margin:0 auto;padding-inline:22px}
+.n{max-width:760px;margin:0 auto;padding-inline:22px}
+.sec{padding-block:96px}
 .alt{background:var(--deep);border-block:1px solid var(--line)}
-.soft{color:var(--soft)}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--sigink);font-weight:600;font-size:14px}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sig)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:12px;background:var(--sig);color:#FFFFFF;text-decoration:none;font-weight:600;font-size:17px}
-.btn:hover{color:#FFFFFF;filter:brightness(.92)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);min-height:44px;padding:0 18px;border-radius:10px;font-size:15px}
-.btn.ghost:hover{color:var(--ink);background:var(--tint)}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
-.row{display:flex;flex-wrap:wrap;gap:16px}.row>*{flex:1 1 260px}
-.small{font-size:14px;color:var(--mute)}
-/* header */
-header .w{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-block:20px}
-.mark{font:800 21px/1 "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
-.mark .bar{position:relative;height:4px;margin-top:8px;border-radius:4px;background:var(--line)}
-.mark .bar i{position:absolute;inset:0 38% 0 0;border-radius:4px;background:var(--sig)}
-.mark .bar i::after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--sig)}
-.nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.nav a.plain{color:var(--soft);text-decoration:none;font-weight:500}
-/* hero */
-.hero{text-align:center;padding-block:56px 40px;display:flex;flex-direction:column;align-items:center;gap:20px}
-.hero h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;max-width:940px}
-.hero h1 em{font-style:normal;color:var(--sigink)}
-.hero .lede{font-size:20px;color:var(--soft);max-width:680px}
-.frame{max-width:960px;margin:8px auto 0;background:#111111;color:#F7F5F0;border-radius:20px;padding:clamp(20px,3.5vw,36px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;text-align:left}
-.frame .big{font:800 clamp(44px,7vw,80px)/1 "Bricolage Grotesque",sans-serif}
-.frame .lab{color:#B9B4AA;font-size:15px;margin-top:8px}
-.bars{display:grid;gap:10px}
-.b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px}
-.b span{color:#D9D5CC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.b b{font-weight:600;font-variant-numeric:tabular-nums}
-.b .t{grid-column:1/-1;height:8px;border-radius:8px;background:#2A2A2A;position:relative}.b .t i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--sig)}
-.scrub{grid-column:1/-1;position:relative;height:6px;border-radius:6px;background:#2A2A2A;margin-top:4px}
-.scrub i{position:absolute;inset:0 42% 0 0;border-radius:6px;background:var(--sig)}
-.scrub i::after{content:"";position:absolute;right:-7px;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 3px #111}
-.proof{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;padding:28px 24px 0;font-weight:600}
-.proof span{display:inline-flex;gap:8px;align-items:baseline}.proof b{font:800 26px/1 "Bricolage Grotesque",sans-serif;color:var(--sigink)}
-/* lists */
-.pain{display:grid;gap:12px;margin-top:28px}
-.pain div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.pain svg{flex:0 0 22px;margin-top:2px}
-.step{display:flex;flex-direction:column;gap:10px}
-.step .k{font-family:"Bricolage Grotesque",sans-serif;color:var(--sigink);font-weight:700}
-.week{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 24px;padding:22px 0;border-top:1px solid var(--line)}
-.week b{color:var(--sigink);font-weight:700;font-family:"Bricolage Grotesque",sans-serif;font-size:18px}
-.week h3{font-size:21px;margin-bottom:6px}.week .r{margin-top:8px;font-size:15px}
-.tick{display:flex;gap:12px;align-items:flex-start;color:var(--soft)}.tick svg{flex:0 0 20px;margin-top:4px}
-.offer{border:2px solid var(--sig);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:16px;background:var(--card)}
-.pill{background:var(--tint);color:var(--sigink);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{cursor:pointer;list-style:none;font-weight:600;font-size:18px}summary::-webkit-details-marker{display:none}
-summary::after{content:"+";float:right;color:var(--sigink)}details[open] summary::after{content:"\2212"}
-details p{margin-top:12px;color:var(--soft)}
+.soft{color:var(--soft)}.small{font-size:14px;color:var(--mute)}
+.h2{font-size:clamp(30px,4.4vw,48px)}
+.lede{font-size:19px;color:var(--soft);margin-top:16px;max-width:40em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--uvi);font:600 14px/1.3 var(--body);margin:0 0 16px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--uv);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--uv);color:#FFFFFF;text-decoration:none;font:600 16px/1 var(--body);white-space:nowrap}
+.btn:hover{color:#FFFFFF;background:#5A39F0}
+.btn:focus-visible,.ghost:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ghost{font:600 16px/1.2 var(--body);text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:2px;color:var(--ink);white-space:nowrap}
+.ghost:hover{color:var(--uvi);border-color:var(--uvi)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.chip{display:inline-block;font:700 12px/1 var(--body);color:var(--uvi);background:var(--tint);padding:6px 9px;border-radius:6px}
+
+/* page:css:start */
+#strip{position:fixed;left:0;right:0;top:0;z-index:50;height:58px;display:none;align-items:center;gap:14px;padding:0 14px 0 18px;background:rgba(247,245,240,.96);border-bottom:1px solid var(--line);opacity:0;visibility:hidden}
+html.js #strip{display:flex}
+#strip .who{font:800 17px/1 var(--head);letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto}
+#strip .line{display:none;font:600 14px var(--body);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto}
+#strip .btn{min-height:40px;padding:0 16px;font-size:14px}
+#strip .who,#strip .btn{flex:none}
+@media (max-width:359px){#strip{padding:0 10px 0 12px;gap:10px}#strip .who{font-size:15px}#strip .btn{padding:0 12px;font-size:13px}}
+@media (min-width:760px){#strip .who{margin-right:0}#strip .line{display:block}#strip{padding-inline:28px 20px;gap:22px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.sbar{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--line)}
+.sbar i{position:absolute;inset:0;background:var(--uv);transform-origin:0 50%;transform:scaleX(0)}
+.sbar b{position:absolute;left:0;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--uv)}
+.sbar .tk{position:absolute;top:0;width:3px;height:3px;margin-left:-1.5px;background:var(--paper)}
+html.motion:not(.fade-off) .fade{transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+html.motion:not(.fade-off) .fade:not(.in){opacity:0;transform:translateY(18px)}
+.cal-embed iframe{display:block;width:100%;height:720px;border:0;margin-top:24px;border-radius:14px;background:#fff}
+#book #cal.quiet{background:none;color:var(--uvi);min-height:0;padding:0;margin-top:14px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+/* page:css:end */
+/* funnel:css:start */
+.v-top{padding-bottom:0}
+.f-grid{display:grid;gap:28px;padding-block:40px 96px}
+.readouts{display:flex;gap:22px;flex-wrap:wrap}
+.readouts div{display:flex;flex-direction:column;gap:2px}
+.readouts span{font:600 13px var(--body);color:var(--mute)}
+.readouts b{font:800 28px/1.1 var(--head);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.readouts b.uv{color:var(--uv)}
+.f-cap{margin-top:14px;font:600 17px/1.4 var(--body);min-height:1.4em;transition:opacity .2s}
+.f-ex{margin-top:6px;font:500 13px var(--body);color:var(--mute)}
+.f-vis{display:flex;flex-direction:column;gap:14px;max-width:520px}
+.a-video{position:relative;width:62%;align-self:center;aspect-ratio:16/9;border-radius:14px;background:#1c1a22;box-shadow:0 22px 50px -24px rgba(17,17,17,.55);overflow:hidden}
+.a-video .vlabel{position:absolute;left:12px;top:10px;font:600 12px var(--body);color:rgba(255,255,255,.82)}
+.a-video .play{position:absolute;left:50%;top:53%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.16)}
+.a-video .play::after{content:"";position:absolute;left:17px;top:13px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.a-video .pbar{position:absolute;left:12px;right:12px;bottom:12px;height:4px;background:rgba(255,255,255,.22);border-radius:2px}
+.a-video .pbar i{position:absolute;inset:0;background:var(--uv);border-radius:2px;transform-origin:0 50%}
+.a-video .pbar b{position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--uv)}
+.funnel-static{display:block;width:100%;height:auto}
+.a-cal{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 18px 40px -26px rgba(17,17,17,.35)}
+.calh{display:flex;justify-content:space-between;font:700 13px var(--body);margin-bottom:8px}
+.calh span:last-child{color:var(--mute);font-weight:500}
+.days,.cgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.days{font:600 11px var(--body);color:var(--mute);margin-bottom:6px}
+.cell{display:flex;height:28px;border-radius:7px;background:var(--line);font:700 11px var(--body);font-style:normal;color:#fff;align-items:center;justify-content:center;transition:background-color .35s,transform .35s}
+.cell span{opacity:0;transition:opacity .3s}
+.cell.on{background:var(--uv);transform:scale(1.05)}
+.cell.on span{opacity:1}
+#views canvas.dots{display:none}
+@media (min-width:900px){
+  .f-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:56px}
+  .readouts{flex-direction:column;gap:18px}
+  .readouts b{font-size:44px}
+  .f-vis{max-width:none}
+  .cell{height:34px}
+}
+/* live funnel: only with motion allowed and the engine running */
+html.motion:not(.funnel-off) .f-pin{height:calc(var(--stage-h,100svh) * 3)}
+html.motion:not(.funnel-off) .f-stage{position:sticky;top:0;height:var(--stage-h,100svh);overflow:hidden;overflow:clip;background:var(--deep)}
+html.motion:not(.funnel-off) .a-video,html.motion:not(.funnel-off) .a-cal{flex:none}
+html.motion:not(.funnel-off) .f-grid{position:relative;z-index:2;height:100%;padding-block:78px 22px;grid-template-rows:auto minmax(0,1fr);pointer-events:none}
+html.motion:not(.funnel-off) .f-grid a{pointer-events:auto}
+html.motion:not(.funnel-off) .f-vis{height:100%;min-height:0;justify-content:space-between}
+html.motion:not(.funnel-off) .funnel-static{display:none}
+html.motion:not(.funnel-off) #views canvas.dots{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+@media (min-width:900px){html.motion:not(.funnel-off) .f-grid{grid-template-rows:minmax(0,1fr);align-items:stretch;padding-block:96px 48px}html.motion:not(.funnel-off) .f-read{align-self:center}}
+/* short phones (SE, Display Zoom): tighter readouts, smaller video and calendar, so the dots keep their room */
+@media (max-width:899px) and (max-height:620px){
+  html.motion:not(.funnel-off) .f-grid{padding-block:68px 10px;gap:16px}
+  html.motion:not(.funnel-off) .readouts{gap:6px 14px}
+  html.motion:not(.funnel-off) .readouts b{font-size:22px}
+  html.motion:not(.funnel-off) .f-cap{margin-top:8px;font-size:15px}
+  html.motion:not(.funnel-off) .a-video{width:50%}
+  html.motion:not(.funnel-off) .a-video .play{top:56%;width:28px;height:28px;margin:-14px 0 0 -14px}
+  html.motion:not(.funnel-off) .a-video .play::after{left:11px;top:8px;border-left-width:9px;border-top-width:6px;border-bottom-width:6px}
+  html.motion:not(.funnel-off) .a-cal{padding:8px}
+  html.motion:not(.funnel-off) .cell{height:20px}
+}
+/* funnel:css:end */
+/* board:css:start */
+#board{position:relative}
+#board .stage{position:relative;background:var(--paper)}
+.hero{position:relative;z-index:10;min-height:var(--stage-h,100svh);display:flex;flex-direction:column;justify-content:flex-start;padding:96px 22px 56px;max-width:1240px;margin:0 auto}
+.hero>.eyebrow{margin-top:auto}.hero>.tease{margin-bottom:auto}   /* centred when it fits, top-aligned under the mark when it doesn't */
+.hero-top{position:absolute;top:22px;left:22px;right:22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{font:800 19px/1 var(--head);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.mark .bar{position:relative;display:block;height:4px;margin-top:7px;border-radius:4px;background:var(--line)}
+.mark .bar i{position:absolute;inset:0 38% 0 0;border-radius:4px;background:var(--uv)}
+.mark .bar i::after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--uv)}
+.hero-top .plain{font:500 15px var(--body);color:var(--soft);text-decoration:none}
+.hero h1{font-weight:800;font-size:clamp(36px,10vw,44px);line-height:.98;letter-spacing:-.028em;max-width:15em}
+.hero .sub{font-size:16px;line-height:1.55;color:var(--soft);margin-top:18px;max-width:34em}
+.hero .ctas{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap;align-items:center}
+.hero .tease{margin-top:30px;font:600 14px var(--body);color:var(--mute);display:flex;align-items:center;gap:10px}
+.hero .tease::before{content:"";width:28px;height:2px;background:var(--uv)}
+@media (min-width:760px){.hero{padding-inline:7%}.hero-top{left:7%;right:7%}.hero h1{font-size:clamp(46px,5.6vw,84px);max-width:11.5em}.hero .sub{font-size:18px}.hero-top{top:28px}}
+.c-wrap{position:relative;background-color:var(--paper);background-image:radial-gradient(#d6d0c4 1.1px,transparent 1.3px);background-size:22px 22px;border-top:1px solid var(--line)}
+.c-canvas{max-width:1180px;margin:0 auto;padding:56px 22px 88px}
+.zone{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:start}
+.zone+.zone{margin-top:64px}
+.zone>.it{grid-column:span 6}
+.zone>.note{grid-column:span 3}
+@media (min-width:760px){
+  .zone{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+  .zone>[data-id=head],.zone>[data-id=z2head],.zone>[data-id=final]{grid-column:span 12}
+  .zone>[data-id=thumb]{grid-column:span 4}.zone>[data-id=stats]{grid-column:span 3}.zone>[data-id=curve]{grid-column:span 5}
+  .zone>.note{grid-column:span 3}
+  .zone>[data-id=pack]{grid-column:span 5}.zone>[data-id=edit]{grid-column:span 7}
+  .zone>[data-id=shorts],.zone>[data-id=upload],.zone>[data-id=calls]{grid-column:span 4}
+}
+.it{position:relative}
+.cardw{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 14px 34px -22px rgba(17,17,17,.4)}
+.c-head small,.z2 small{font:700 13px var(--body);color:var(--uvi)}
+.c-head h3,.z2 h3{font:800 clamp(24px,3vw,30px)/1.04 var(--head);letter-spacing:-.02em;margin-top:6px}
+.ph{aspect-ratio:16/9;border-radius:9px;background:repeating-linear-gradient(45deg,#efebe3 0 10px,#e6e1d6 10px 20px);display:flex;align-items:center;justify-content:center;font:600 13px var(--body);color:var(--mute)}
+.c-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:9px}
+.c-stats big{font:800 46px/1 var(--head);color:var(--uv);display:block;letter-spacing:-.02em}
+.c-stats p{font:600 14px/1.35 var(--body);margin-top:6px}
+.c-stats small{display:block;font:500 13px/1.4 var(--body);color:var(--mute);margin-top:6px}
+.c-curve .ct{display:flex;justify-content:space-between;gap:10px;font:700 13px var(--body);margin-bottom:8px}
+.c-curve .ct span:last-child{color:var(--mute);font-weight:500}
+.c-curve svg{width:100%;height:auto;display:block;overflow:visible}
+.c-curve .ax{stroke:var(--line);stroke-width:1.5}
+.c-curve .ln{fill:none;stroke:var(--uv);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.c-curve .ar{fill:rgba(108,75,255,.08);stroke:none}
+.c-curve .mk{fill:#fff;stroke:var(--uv);stroke-width:2.5}
+.c-curve .tl{font:600 11px var(--body);fill:var(--mute)}
+.note{background:var(--tint);border-radius:4px;padding:14px 14px 16px;font:700 23px/1.04 Caveat,"Comic Sans MS",cursive;color:#2b1d82;box-shadow:0 12px 22px -14px rgba(17,17,17,.35)}
+.note[data-id=n1]{transform:rotate(-2deg)}.note[data-id=n2]{transform:rotate(1.6deg)}.note[data-id=n3]{transform:rotate(1.2deg)}.note[data-id=n4]{transform:rotate(-1.4deg)}
+.c-final{background:var(--ink);color:#fff;border-radius:16px;padding:22px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.c-final h3{font:800 clamp(22px,2.6vw,27px)/1.06 var(--head);letter-spacing:-.015em;max-width:28em}
+.c-final h3 em{color:#A994FF}
+.arrows,.hcur{display:none}
+.ctitle{font:800 19px/1.1 var(--head);margin:8px 0 10px;letter-spacing:-.01em}
+.cfoot{font:500 13px/1.4 var(--body);color:var(--mute);margin-top:10px}
+.tlx{position:relative;background:#F3F1EC;border-radius:8px;padding:10px 10px 10px 34px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.trk{position:relative;height:20px;border-radius:4px;background:#E9E5DC}
+.trk::before{content:attr(data-l);position:absolute;left:-26px;top:4px;font:700 9.5px var(--body);color:var(--mute)}
+.trk i{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.trk.g i{background:#A994FF}.trk.v i{background:#3a3744}.trk.a i{background:#8FCFB3}
+.phd{position:absolute;top:4px;bottom:4px;width:2px;background:var(--uv);left:calc(100% - 12px)}
+.phd::before{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--uv)}
+.vts{display:flex;gap:10px}
+.vt{flex:1;aspect-ratio:9/16;border-radius:10px;position:relative;overflow:hidden;background:#24212f}
+.vt .sl{position:absolute;left:50%;bottom:0;width:62%;transform:translateX(-50%);opacity:.75}
+.vt .c1,.vt .c2{position:absolute;left:10%;height:9px;border-radius:3px}
+.vt .c1{top:56%;right:10%;background:#fff}.vt .c2{top:64%;right:34%;background:#A994FF}
+.vt .d{position:absolute;left:7px;bottom:7px;font:700 10px var(--body);color:#fff}
+.vt .p{position:absolute;right:6px;top:6px;font:700 9px var(--body);color:#fff;background:rgba(255,255,255,.2);padding:2px 5px;border-radius:4px}
+.ab{display:flex;gap:10px}
+.abt{flex:1;position:relative}
+.abt .t2{aspect-ratio:16/9;border-radius:8px;display:flex;align-items:flex-end;padding:7px;font:800 14px/.95 var(--head);text-transform:uppercase}
+.abt .lt{position:absolute;left:6px;top:6px;font:800 10px var(--body);background:#fff;color:var(--ink);border-radius:4px;padding:1px 5px}
+.abt .win{position:absolute;right:6px;top:6px;font:700 10px var(--body);background:var(--uv);color:#fff;border-radius:999px;padding:2px 7px}
+.abt p{font:600 12px/1.3 var(--body);margin-top:6px}
+#abA{opacity:.55}
+.ckl{display:flex;flex-direction:column;gap:8px}
+.ckr{display:flex;align-items:center;gap:8px;font:600 13px/1.3 var(--body)}
+.ckr b{width:16px;height:16px;border-radius:4px;border:1.5px solid #cfc9bd;display:flex;align-items:center;justify-content:center;flex:none}
+.ckr.on b{background:var(--uv);border-color:var(--uv)}
+.ckr.on b::after{content:"";width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.mcal{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.mcal i{height:22px;border-radius:5px;background:var(--deep)}
+.mcal i.on{background:var(--uv)}
+.zoneflag{display:none}
+.arrows path{fill:none;stroke:var(--uv);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hcur span{position:absolute;left:16px;top:18px;background:var(--uv);color:#fff;font:700 12px var(--body);padding:3px 9px 3px 3px;border-radius:999px 999px 999px 4px;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.hcur span u{width:17px;height:17px;border-radius:50%;background:#fff;color:var(--uv);font:800 10px var(--body);text-decoration:none;display:flex;align-items:center;justify-content:center}
+/* live board: only with motion allowed and the engine running */
+html.motion:not(.board-off) #board{height:calc(var(--stage-h,100svh) * 4.6)}
+html.motion:not(.board-off) #board .stage{position:sticky;top:0;height:var(--stage-h,100svh);overflow:hidden;overflow:clip}
+html.motion:not(.board-off) .hero{position:absolute;top:0;left:0;right:0;height:100%;min-height:0;transform-origin:50% 40%;will-change:transform,opacity}
+html.motion:not(.board-off) .c-wrap{position:absolute;inset:0;border-top:0}
+html.motion:not(.board-off) .c-canvas{position:absolute;left:0;top:0;max-width:none;margin:0;padding:0;transform-origin:0 0}
+html.motion:not(.board-off) .zone{display:contents}
+html.motion:not(.board-off) .it{position:absolute;opacity:0;will-change:transform,opacity}
+html.motion:not(.board-off) .c-head h3,html.motion:not(.board-off) .z2 h3{font-size:26px}
+html.motion:not(.board-off) .c-final h3{font-size:25px}
+html.motion:not(.board-off) .phd{left:34px}
+html.motion:not(.board-off) .arrows{display:block;position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+html.motion:not(.board-off) .hcur{display:block;position:absolute;left:0;top:0;z-index:20;pointer-events:none;opacity:0}
+html.motion:not(.board-off) .zoneflag{display:block;position:absolute;z-index:11;right:16px;top:70px;font:700 12px var(--body);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--uvi);opacity:0}
+/* board:css:end */
+
+/* sections */
+#proof{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);max-width:960px}
+#proof ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#proof li{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:center}
+#proof b{font:800 25px/1 var(--head);color:var(--uvi);letter-spacing:-.02em}
+#proof span{font:500 14px/1.35 var(--body);color:var(--ink)}
+#proof small{display:block;margin-top:10px;font:500 13px/1.3 var(--body);color:var(--mute)}
+@media (min-width:760px){#proof ul{grid-template-columns:repeat(3,1fr);gap:28px}#proof li{display:block}#proof b{display:block;font-size:38px;margin-bottom:8px}#proof span{font-size:15px}}
+.hero .hvid{align-self:flex-start;margin:22px 0 auto;font:600 16px/1.2 var(--body);color:var(--ink)}
+.hero .hvid[hidden]{display:none}
+@media (max-height:760px){.hero{padding-top:64px;padding-bottom:10px}.hero .tease{display:none}.hero>#proof{margin-bottom:auto}.hero .sub{margin-top:12px}.hero .ctas{margin-top:18px}#proof{margin-top:14px;padding-top:12px}#proof ul{gap:7px}#proof small{margin-top:7px}}@media (max-height:760px) and (max-width:340px){.hero{padding-top:84px}}@media (max-height:580px){.hero>#proof{display:none}}
+.two{display:grid;gap:18px;margin-top:32px}
+@media (min-width:760px){.two{grid-template-columns:1fr 1fr}}
+#fit .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#fit .who span{font:600 15px var(--body);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.list{list-style:none;padding:0;display:grid;gap:12px;margin-top:14px}
+.list li{display:flex;gap:12px;align-items:flex-start;color:var(--soft);font-size:16px}
+.list li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:5px;background:var(--uv) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+.list.no li::before{background:var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F5B53' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/11px no-repeat}
+.card h3{font-size:21px}.card h3+p{margin-top:10px}
+.ways{display:grid;gap:16px;margin-top:32px}
+@media (min-width:900px){.ways{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+.ways .card{display:flex;flex-direction:column;gap:10px}
+.ways .card[hidden]{display:none}
+.ways .ghost{align-self:flex-start;margin-top:auto}
+.ways .main{border:2px solid var(--uv)}
+.pill{align-self:flex-start;background:var(--tint);color:var(--uvi);border-radius:999px;padding:4px 12px;font:600 13px var(--body)}
+.steps{margin-top:48px;display:grid;gap:14px}
+.step{display:grid;gap:8px 24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+@media (min-width:760px){.step{grid-template-columns:240px minmax(0,1fr)}}
+.step h3{font-size:20px}.step h3 span+span{display:block;font:500 15px var(--body);color:var(--mute);margin-top:4px;letter-spacing:0}
+.after{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:32px}
+.week{display:grid;gap:6px 28px;padding:24px 0;border-top:1px solid var(--line)}
+.week:last-child{border-bottom:1px solid var(--line)}
+@media (min-width:760px){.week{grid-template-columns:140px minmax(0,1fr) minmax(0,.8fr)}}
+.week b{font:700 18px var(--head);color:var(--uvi)}
+.week .have{font-size:15px;color:var(--soft)}.week .have strong{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.case{display:grid;gap:18px;margin-top:32px}
+@media (min-width:760px){.case{grid-template-columns:1.2fr 1fr}}
+.ba{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin:14px 0 8px}
+.ba div{display:flex;flex-direction:column}
+.ba b{font:800 clamp(32px,10vw,44px)/1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ba div:last-child b{color:var(--uvi)}
+.ba span{font:600 13px var(--body);color:var(--mute);margin-top:4px}
+.ba i{font-style:normal;font:700 28px var(--head);color:var(--mute);padding-bottom:16px}
+.label{display:inline-block;font:600 13px var(--body);color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-top:12px}
+.story p+p{margin-top:16px}
+.guar{border:2px solid var(--uv);border-radius:20px;padding:clamp(24px,4vw,40px);background:var(--card)}
+.guar p+p{margin-top:14px}
+#faq details{border-bottom:1px solid var(--line);padding:20px 0}
+#faq summary{cursor:pointer;list-style:none;font:600 18px/1.35 var(--body);display:flex;justify-content:space-between;gap:16px}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"+";color:var(--uvi);font-weight:700}
+#faq details[open] summary::after{content:"\2212"}
+#faq details p{margin-top:12px;color:var(--soft)}
+#book .n{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+#book .btn{min-height:58px;padding:0 34px;font-size:18px}
+#video .sec{padding-block:72px}
+#vsl{width:100%;margin-top:28px}
+.vsl-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--ink)}
+.vsl-frame video,.vsl-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block;background:#000}
+.vsl-play{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;margin:0;padding:0;background:none;color:#FFFFFF;font:600 16px var(--body);cursor:pointer}
+.vsl-play:focus-visible{outline:3px solid #FFFFFF;outline-offset:-8px}
+.vsl-icon{position:relative;width:68px;height:68px;border-radius:50%;background:var(--uv)}
+.vsl-icon::after{content:"";position:absolute;left:27px;top:21px;border-left:20px solid #FFFFFF;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.vsl-bar{position:absolute;left:16px;right:16px;bottom:16px;height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
+.vsl-bar i{position:absolute;left:0;top:-4px;width:12px;height:12px;margin-left:-2px;border-radius:50%;background:var(--uv)}
+.cal-embed:empty{display:none}
+.cal-embed{width:100%;min-height:700px;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+/* sections:css:start */
+/* proof bar: two by two on phones, so it's one glance rather than a long scroll */
+@media (max-width:559px){
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:30px 16px}
+  .stats div{max-width:none}
+  .stats b{font-size:30px}
+  .stats span{font-size:14px}
+}
+/* proof race: each pair of numbers as two bars. They grow once, when the card arrives */
+.card .soft+.soft{margin-top:12px}
+.spots{display:grid;gap:10px;margin:18px 0}
+.spots span{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px dashed #BDB6F0;border-radius:12px;padding:15px 16px;font:600 15px/1.2 var(--body);color:var(--soft)}
+.spots b{font:700 12px/1 var(--body);color:var(--uvi);background:var(--tint);border-radius:999px;padding:6px 11px}
+.paid{display:flex;gap:28px;margin:14px 0 18px}.paid b{display:block;font:800 44px/1 var(--head);color:var(--uvi);letter-spacing:-.02em}.paid span{font:600 14px/1.3 var(--body)}
+.case .ghost{display:inline-block;margin-top:18px}
+.case{grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.case{grid-template-columns:1fr 1fr}.case .lead{grid-column:1/-1}}
+.race{display:grid;gap:14px;margin:18px 0 12px}
+.rc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:baseline}
+.rc span{font:600 14px/1.3 var(--body);color:var(--mute)}
+.rc b{font:800 22px/1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc .rb{grid-column:1/-1;display:block;height:12px;border-radius:6px;background:var(--deep);overflow:hidden}
+.rc .rb i{display:block;height:100%;background:#A8A297;transform:scaleX(max(var(--v),.006));transform-origin:0 50%}
+.rc.me b{color:var(--uvi);font-size:30px}
+.rc.me .rb{height:18px;border-radius:9px}
+.rc.me .rb i{background:var(--uv)}
+.lead{background:var(--ink);border-color:var(--ink);color:#fff}
+.lead-g{display:grid;gap:20px}
+.lead .x{font:800 clamp(76px,17vw,150px)/.82 var(--head);letter-spacing:-.05em;color:#A994FF;display:block}
+.lead .xl{display:block;font:600 16px/1.4 var(--body);color:#D8D4E6;margin-top:16px}
+.lead .soft,.lead .rc span{color:#CFCAD8}
+.lead .rc .rb{background:#2A2732}
+.lead .rc.me b{color:#A994FF;font-size:clamp(30px,5vw,44px)}
+.lead .rc.me .rb{height:26px;border-radius:13px}
+.lead .label{color:#CFCAD8;border-color:#3D3947}
+@media (min-width:760px){.lead{padding:38px}.lead-g{grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center}}
+html.motion:not(.fade-off) .rc .rb i{transition:transform 1.3s cubic-bezier(.16,.8,.2,1) .25s}
+html.motion:not(.fade-off) .rc.me .rb i{transition-duration:1.7s;transition-delay:.55s}
+html.motion:not(.fade-off) .card:not(.in) .rc .rb i{transform:scaleX(0)}
+/* the Full System each month: what you get, drawn to count */
+.steps.inv{gap:16px}
+@media (min-width:760px){.steps.inv{grid-template-columns:1fr 1fr}}
+.inv .step{grid-template-columns:minmax(0,1fr);align-content:start;gap:16px}
+.inv .step h3{font-size:22px}
+.inv .step h3 span+span{font:800 22px/1.1 var(--head);color:var(--ink);letter-spacing:-.02em;margin-top:10px}
+.draw{height:132px;border-radius:12px;background:var(--deep);display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;overflow:hidden}
+.draw>*{flex:none}
+.idea{width:20%;max-width:74px;height:88px;border-radius:8px;background:#fff;border:1px solid var(--line);padding:10px 9px;display:flex;flex-direction:column;gap:6px}
+.idea::before{content:"?";font:800 22px/1 var(--head);color:var(--uv)}
+.idea u{display:block;height:4px;border-radius:2px;background:var(--line)}
+.idea u:last-child{width:60%}
+.tt{width:20%;max-width:88px;display:flex;flex-direction:column;gap:6px}
+.tt s{display:flex;align-items:flex-end;aspect-ratio:16/9;border-radius:6px;background:#1c1a22;padding:5px}
+.tt s::before{content:"";width:62%;height:5px;border-radius:2px;background:#fff}
+.tt:nth-child(1) s{background:#FFCF4A}.tt:nth-child(1) s::before{background:#111}
+.tt:nth-child(2) s{background:var(--uv)}
+.tt:nth-child(4) s{background:#8FCFB3}.tt:nth-child(4) s::before{background:#111}
+.tt u{display:block;height:4px;border-radius:2px;background:#CFC9BD}.tt u:last-child{width:60%}
+.made{display:grid;gap:10px;width:100%;max-width:300px}
+.made div{display:grid;gap:6px}
+.made .lg{grid-template-columns:repeat(4,1fr)}
+.made .sh{grid-template-columns:repeat(8,1fr);width:72%;justify-self:center}
+.made .lg i{aspect-ratio:16/9;border-radius:5px;background:#1c1a22;position:relative}
+.made .lg i::after{content:"";position:absolute;left:50%;top:50%;margin:-5px 0 0 -3px;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.made .sh i{aspect-ratio:9/16;border-radius:4px;background:var(--uv)}
+.route{width:100%;max-width:320px;height:auto;overflow:visible}
+.route .ln{fill:none;stroke:var(--uv);stroke-width:3;stroke-linecap:round}
+html.motion:not(.fade-off) .pop{transition:opacity .4s,transform .55s cubic-bezier(.2,1.2,.3,1);transition-delay:calc(.15s + var(--n,0)*70ms)}
+html.motion:not(.fade-off) .step:not(.in) .pop{opacity:0;transform:translateY(16px) scale(.86)}
+html.motion:not(.fade-off) .route .ln{stroke-dasharray:1;transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1);transition-delay:var(--d,.3s)}
+html.motion:not(.fade-off) .step:not(.in) .route .ln{stroke-dashoffset:1}
+/* first 90 days: a video player with the weeks as its chapters */
+.d-player{display:none}
+html.motion:not(.days-off) .d-pin{height:calc(var(--stage-h,100svh) * 3.6)}
+html.motion:not(.days-off) .d-stage{position:sticky;top:0;height:var(--stage-h,100svh);overflow:hidden;overflow:clip;background:var(--paper)}
+html.motion:not(.days-off) .d-stage .sec{height:100%;padding-block:84px 24px;display:flex;flex-direction:column;justify-content:center}
+html.motion:not(.days-off) .d-grid{display:grid;gap:18px;margin-top:18px}
+html.motion:not(.days-off) .d-player{display:block;order:-1}
+html.motion:not(.days-off) .d-list{display:grid;margin-top:0!important}
+html.motion:not(.days-off) .week{grid-area:1/1;grid-template-columns:minmax(0,1fr);align-content:start;border:0;padding:0;gap:8px;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .35s}
+html.motion:not(.days-off) .week.on{opacity:1;transform:none}
+html.motion:not(.days-off) .d-player{width:100%;max-width:calc((var(--stage-h,100svh) - 400px) * 1.78)}
+@media (min-width:700px){
+  html.motion:not(.days-off) .d-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(12px,3vh,34px)}
+  html.motion:not(.days-off) .d-player{order:0;max-width:calc((var(--stage-h,100svh) - 250px) * 1.78)}
+  html.motion:not(.days-off) .week{gap:12px}
+  html.motion:not(.days-off) .week b{font-size:clamp(24px,2.6vw,36px);line-height:1.05}
+}
+@media (min-width:1100px){html.motion:not(.days-off) .week .soft{font-size:20px;line-height:1.5}html.motion:not(.days-off) .week .have{font-size:17px}}
+@media (max-height:480px){html.motion:not(.days-off) .d-stage .sec{padding-block:66px 10px}html.motion:not(.days-off) .d-stage .h2{font-size:24px}html.motion:not(.days-off) .week{font-size:14px;gap:4px}html.motion:not(.days-off) .week b{font-size:18px}}
+.d-screen{position:relative;aspect-ratio:16/9;border-radius:16px 16px 0 0;background:#1c1a22;overflow:hidden;container-type:inline-size;color:#fff}
+.d-ctl{background:#111;border-radius:0 0 16px 16px;padding:14px 18px 12px;color:#fff;box-shadow:0 26px 50px -30px rgba(17,17,17,.6)}
+.d-bar{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;height:5px}
+.d-bar span{background:rgba(255,255,255,.24);overflow:hidden;border-radius:2px}
+.d-bar i{display:block;height:100%;background:var(--uv);transform:scaleX(0);transform-origin:0 50%}
+.d-bar b{position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--uv)}
+.d-meta{display:flex;justify-content:space-between;gap:12px;margin-top:11px;font:600 13px/1.2 var(--body);color:#CFCAD8}
+.d-meta .d-chap{color:#fff}
+.scene{position:absolute;inset:0;padding:5cqw;opacity:0;transition:opacity .35s}
+.scene.on{opacity:1}
+.scene .up{transform:translateY(5cqw);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.scene.on .up{transform:none;opacity:1;transition-delay:calc(.12s + var(--n,0)*90ms)}
+.scene .cap{font:800 4.6cqw/1.05 var(--head);letter-spacing:-.02em}
+.s-ideas{display:flex;flex-direction:column;gap:3.4cqw;justify-content:center}
+.s-ideas .rowx{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqw}
+.s-ideas .cd{background:#fff;border-radius:1.6cqw;padding:1.6cqw;color:#111}
+.s-ideas .cd s{display:block;aspect-ratio:16/9;border-radius:1cqw;background:#E4E0D8;margin-bottom:1.6cqw}
+.s-ideas .cd:nth-child(1) s{background:#FFCF4A}.s-ideas .cd:nth-child(2) s{background:#6C4BFF}.s-ideas .cd:nth-child(3) s{background:#111}.s-ideas .cd:nth-child(4) s{background:#8FCFB3}
+.s-ideas .cd u{display:block;height:1.2cqw;border-radius:1cqw;background:#CFC9BD;margin-top:1cqw}
+.s-ideas .cd u:last-child{width:62%}
+.s-film .vf{position:absolute;inset:5cqw;border:.5cqw solid transparent;
+  background:linear-gradient(#fff,#fff) 0 0/6cqw .5cqw,linear-gradient(#fff,#fff) 0 0/.5cqw 6cqw,linear-gradient(#fff,#fff) 100% 0/6cqw .5cqw,linear-gradient(#fff,#fff) 100% 0/.5cqw 6cqw,linear-gradient(#fff,#fff) 0 100%/6cqw .5cqw,linear-gradient(#fff,#fff) 0 100%/.5cqw 6cqw,linear-gradient(#fff,#fff) 100% 100%/6cqw .5cqw,linear-gradient(#fff,#fff) 100% 100%/.5cqw 6cqw;background-repeat:no-repeat;background-origin:border-box}
+.s-film .you{position:absolute;left:12%;bottom:0;width:42%}
+.s-film .rec{position:absolute;right:9cqw;top:8.6cqw;font:700 3cqw/1 var(--body);display:flex;align-items:center;gap:1.4cqw}
+.s-film .rec::before{content:"";width:2.2cqw;height:2.2cqw;border-radius:50%;background:#FF4B4B}
+.s-film .ol{position:absolute;right:9cqw;bottom:10cqw;width:37%;background:var(--tint);color:#2b1d82;border-radius:1cqw;padding:2.6cqw;font:700 4.6cqw/1.12 Caveat,"Comic Sans MS",cursive}
+.scene.on .ol.up{transform:rotate(-1.6deg)}
+.s-live .tv{position:absolute;inset:0;background:linear-gradient(160deg,#2d2742,#16141c)}
+.s-live .you{position:absolute;left:6%;bottom:0;width:40%;opacity:.8}
+.s-live .cap{position:absolute;left:6cqw;top:6cqw;max-width:60%}
+.s-live .ends{position:absolute;right:6cqw;top:50%;width:40%;margin-top:-11cqw;display:grid;gap:2.4cqw}
+.s-live .ends div{border-radius:1.6cqw;padding:3cqw;font:700 3.1cqw/1.15 var(--body);background:rgba(255,255,255,.14)}
+.s-live .ends .go{background:var(--uv);font-weight:800}
+.s-rep .plot{position:absolute;left:8cqw;right:8cqw;bottom:8cqw;top:19cqw;display:grid;grid-template-columns:repeat(12,1fr);gap:1.6cqw;align-items:end;border-bottom:.4cqw solid rgba(255,255,255,.3)}
+.s-rep .plot i{display:block;background:rgba(255,255,255,.34);border-radius:.6cqw .6cqw 0 0;height:calc(var(--h)*1%);transform:scaleY(0);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n)*45ms)}
+.s-rep .plot i.nw{background:var(--uv)}
+.scene.on .plot i{transform:none}
+.s-rep .avg{position:absolute;left:0;right:0;bottom:30%;border-top:.5cqw dashed #fff}
+.s-rep .avg em{position:absolute;left:0;bottom:2.2cqw;font:600 2.9cqw/1 var(--body);color:#fff}
+.s-rep .eg{position:absolute;right:8cqw;top:6.4cqw;font:600 2.7cqw/1 var(--body);color:#CFCAD8}
+/* story: the photo, with the same cursor as the board */
+.st-grid{display:grid;gap:36px}
+#story{overflow-x:clip}   /* the cursor slides in from the right: never let it widen the page on phones */
+.st-pic{position:relative;max-width:340px;margin:0;justify-self:start}
+.st-pic img{display:block;width:100%;height:auto;border-radius:14px;border:8px solid #fff;box-shadow:0 24px 48px -28px rgba(17,17,17,.5);transform:rotate(-1.6deg)}
+
+.st-pic .hcur2{position:absolute;right:-12px;bottom:30px;width:84px;height:46px;display:block;pointer-events:none}
+.hcur2 span{position:absolute;left:16px;top:18px;background:var(--uv);color:#fff;font:700 12px var(--body);padding:3px 9px 3px 3px;border-radius:999px 999px 999px 4px;display:flex;align-items:center;gap:5px}
+.hcur2 u{width:17px;height:17px;border-radius:50%;background:#fff;color:var(--uv);font:800 10px var(--body);text-decoration:none;display:flex;align-items:center;justify-content:center}
+html.motion:not(.fade-off) .st-pic .hcur2{transition:transform .9s cubic-bezier(.2,.8,.2,1) .35s,opacity .3s .35s}
+html.motion:not(.fade-off) .st-pic:not(.in) .hcur2{transform:translate(90px,70px);opacity:0}
+@media (min-width:900px){.st-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start}.st-pic{max-width:none;position:sticky;top:100px}}
+/* guarantee: the line to beat */
+.gline{margin:4px 0 20px}
+.gline svg{display:block;width:100%;height:auto;overflow:visible}
+.gline .o{fill:#CFC9BD}.gline .n{fill:var(--uv)}
+.gline .ln{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 5}
+.gline figcaption{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-top:10px;font:600 14px/1.35 var(--body)}
+.gline figcaption span:nth-child(2){color:var(--uvi)}
+.gline figcaption small{grid-column:1/-1;font:500 13px/1.4 var(--body);color:var(--mute);margin-top:4px}
+.gline rect{transform-box:fill-box;transform-origin:50% 100%}
+html.motion:not(.fade-off) .gline rect{transition:transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.2s + var(--n)*60ms)}
+html.motion:not(.fade-off) .guar:not(.in) .gline rect{transform:scaleY(0)}
+/* the booking section is the page's own end screen */
+#book.end{background:var(--ink);color:#fff;border-block:0;position:relative}
+#book.end .soft{color:#D8D4E6}
+#book.end .small{color:#B9B4C6}
+#book.end .small a{color:#B7A6FF}
+#book.end .eyebrow{color:#B7A6FF;margin:0}
+#book.end .h2{font-size:clamp(40px,8vw,76px)}
+#book.end #cal.quiet{color:#B7A6FF}
+#book.end .btn:focus-visible{outline-color:#fff}
+#book .fin{position:absolute;left:0;right:0;top:0;height:5px;background:var(--uv)}
+#book .fin::after{content:"";position:absolute;right:0;top:-5px;width:15px;height:15px;border-radius:50%;background:var(--uv)}
+footer a{color:inherit}
+/* sections:css:end */
 footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--mute);font-size:14px;padding-block:28px}
-@media (max-width:720px){.frame{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:minmax(0,1fr)}.sec{padding-block:64px}.nav a.plain{display:none}}
 </style>
 </head>
 <body>
-
-<header><div class="w">
-  <a class="mark" href="/">Henry Does YouTube<div class="bar"><i></i></div></a>
-  <nav class="nav"><a class="plain" href="/tools/">Free AI tools</a><a class="btn ghost book" href="#book">Book a call</a></nav>
-</div></header>
-
-<section class="w hero">
-  <div class="eyebrow">For coaches, consultants and business owners</div>
-  <h1>Turn your YouTube channel into your best source of clients <em>(without needing more views)</em></h1>
-  <p class="lede">I plan, package and edit your videos, then build the route from viewer to booked call. You film once a week.</p>
-  <div class="frame" aria-label="Results from my own channel">
-    <div>
-      <div class="big">235k</div>
-      <div class="lab">views on my own jiu-jitsu channel, from 21 videos</div>
+<div id="vh-probe" aria-hidden="true"></div>
+<script>HDY.vh()</script>
+<header id="strip">
+  <a class="who" href="/">Henry Does YouTube</a>
+  <span class="line">I break down what works. Then I do it for your channel.</span>
+  <a class="btn" href="#book">Book a free call →</a>
+  <div class="sbar" aria-hidden="true"><i></i><b></b></div>
+</header>
+<main>
+<section id="board" aria-label="How I work: a YouTube breakdown, then the services">
+  <div class="stage">
+    <div class="hero">
+      <div class="hero-top">
+        <a class="mark" href="/">Henry Does YouTube<span class="bar"><i></i></span></a>
+        <a class="plain" href="/tools/">Free tools</a>
+      </div>
+      <p class="eyebrow">YouTube for businesses that want clients</p>
+      <h1>I break down what works on YouTube. <em>Then I do it for your channel.</em></h1>
+      <p class="sub">Ideas, titles and thumbnails, editing, Shorts, and the route from video to booked call. For coaches, consultants and anyone with an offer to sell.</p>
+      <div class="ctas"><a class="btn" href="#book">Book a free call →</a><a class="ghost" href="/tools/">Free Channel Doctor</a></div>
+      <div id="proof" aria-label="Results so far">
+        <ul>
+          <li><b>162K</b><span>views on a video I made for a client. Their next best: 5.3K.</span></li>
+          <li><b>6,436</b><span>views in four days for BJJ Nutrition. Their usual: 372.</span></li>
+          <li><b>88</b><span>course sales from my own channel, plus 14 coaching members.</span></li>
+        </ul>
+        <small>Checked 9 to 11 December 2026</small>
+      </div>
+      <p class="tease">Scroll and watch me break one down</p>
+      <a class="hvid" href="#video" hidden>Watch the sales video first</a>
     </div>
-    <div class="bars" id="bars"></div>
-    <div class="scrub" aria-hidden="true"><i></i></div>
+    <div class="c-wrap">
+      <div class="c-canvas">
+        <div class="zone z1">
+          <div class="it c-head" data-id="head"><small>01 Ideas · the breakdown</small><h3>How to Learn Jiu-Jitsu Faster Than Everyone in Your Gym</h3></div>
+          <div class="it cardw c-thumb" data-id="thumb"><img src="/assets/img/thumb-learn-faster-640.webp" srcset="/assets/img/thumb-learn-faster-640.webp 640w, /assets/img/thumb-learn-faster-1280.webp 1280w" sizes="(min-width:760px) 380px, 200px" width="1280" height="720" decoding="async" fetchpriority="low" alt="How to Learn Jiu-Jitsu Faster Than Everyone in Your Gym"></div>
+          <div class="it cardw c-stats" data-id="stats"><big>75.5K</big><p>views on my best video</p><small>My jiu-jitsu channel: 266,734 views by 10 Dec 2026</small></div>
+          <div class="it cardw c-curve" data-id="curve">
+            <div class="ct"><span>Audience retention</span><span class="src">YouTube Studio, 10 Dec 2026</span></div>
+            <svg viewBox="0 0 400 170" role="img" aria-label="Audience retention curve: a steep drop in the first minute, a slow slide, a small rise near the end">
+              <line class="ax" x1="0" y1="150" x2="400" y2="150"/>
+              <path class="ar" d="M6,12.8 C7.2,19.3 8.5,27.7 9.7,32.4 C11.1,37.7 12.6,39 14,42.2 C15.2,44.9 16.5,47.7 17.8,50 C19,52.3 20.2,54.4 21.5,55.8 C24.1,58.9 26.8,60 29.5,61.8 C32.2,63.5 34.8,64.7 37.5,66.3 C41.4,68.6 45.3,70.6 49.2,73.5 C51.7,75.3 54.2,78.5 56.7,80 C60.6,82.2 64.5,82.1 68.4,83.3 C73.8,84.9 79.1,86.8 84.5,88.5 C88.4,89.8 92.3,91.9 96.2,92.4 C100.1,92.8 104,91.5 107.9,91.8 C113.1,92.3 118.2,94.6 123.4,95.7 C128.8,96.8 134.1,97.3 139.4,98.3 C144.6,99.3 149.8,100.9 154.9,101.6 C160.1,102.4 165.2,102.4 170.4,102.9 C175.7,103.4 181.1,104.2 186.4,104.8 C190.3,105.3 194.2,106.2 198.1,106.2 C204.7,106.2 211.3,106.2 217.9,106.2 C225.7,106.2 233.5,108.1 241.4,108.8 C249.2,109.6 257,110.7 264.8,110.7 C270,110.7 275.2,110.7 280.3,110.7 C285.5,110.7 290.6,112 295.8,112 C298.5,112 301.1,110 303.8,108.8 C306.5,107.6 309.1,104.8 311.8,104.8 C314.3,104.8 316.8,104.8 319.3,104.8 C323.4,104.8 327.5,108.1 331.6,109.4 C335.5,110.5 339.4,111.1 343.3,112 C348.4,113.1 353.6,114.1 358.8,115.3 C363.9,116.5 369.1,117.8 374.3,119.2 C378.2,120.2 382.1,121 386,122.5 C388.7,123.5 391.3,125 394,126.3 L394,150 L6,150 Z"/>
+              <path class="ln" d="M6,12.8 C7.2,19.3 8.5,27.7 9.7,32.4 C11.1,37.7 12.6,39 14,42.2 C15.2,44.9 16.5,47.7 17.8,50 C19,52.3 20.2,54.4 21.5,55.8 C24.1,58.9 26.8,60 29.5,61.8 C32.2,63.5 34.8,64.7 37.5,66.3 C41.4,68.6 45.3,70.6 49.2,73.5 C51.7,75.3 54.2,78.5 56.7,80 C60.6,82.2 64.5,82.1 68.4,83.3 C73.8,84.9 79.1,86.8 84.5,88.5 C88.4,89.8 92.3,91.9 96.2,92.4 C100.1,92.8 104,91.5 107.9,91.8 C113.1,92.3 118.2,94.6 123.4,95.7 C128.8,96.8 134.1,97.3 139.4,98.3 C144.6,99.3 149.8,100.9 154.9,101.6 C160.1,102.4 165.2,102.4 170.4,102.9 C175.7,103.4 181.1,104.2 186.4,104.8 C190.3,105.3 194.2,106.2 198.1,106.2 C204.7,106.2 211.3,106.2 217.9,106.2 C225.7,106.2 233.5,108.1 241.4,108.8 C249.2,109.6 257,110.7 264.8,110.7 C270,110.7 275.2,110.7 280.3,110.7 C285.5,110.7 290.6,112 295.8,112 C298.5,112 301.1,110 303.8,108.8 C306.5,107.6 309.1,104.8 311.8,104.8 C314.3,104.8 316.8,104.8 319.3,104.8 C323.4,104.8 327.5,108.1 331.6,109.4 C335.5,110.5 339.4,111.1 343.3,112 C348.4,113.1 353.6,114.1 358.8,115.3 C363.9,116.5 369.1,117.8 374.3,119.2 C378.2,120.2 382.1,121 386,122.5 C388.7,123.5 391.3,125 394,126.3"/>
+              <circle class="mk" id="mk1" cx="14" cy="42" r="6"/>
+              <circle class="mk" id="mk2" cx="316" cy="105" r="6"/>
+              <circle class="mk" id="mk3" cx="394" cy="126" r="6"/>
+              <text class="tl" x="0" y="166">0:00</text><text class="tl" x="374" y="166">end</text>
+            </svg>
+          </div>
+          <div class="it note" data-id="n1">Promise the payoff in the first 5 seconds</div>
+          <div class="it note" data-id="n2">Rehook right where they start to drop</div>
+          <div class="it note" data-id="n3">One idea on the thumbnail. Three words, max.</div>
+          <div class="it note" data-id="n4">Send the right viewers to the call</div>
+        </div>
+        <div class="zone z2">
+          <div class="it z2" data-id="z2head"><small>Then I make it · done for you</small><h3>Everything after the breakdown</h3></div>
+          <div class="it cardw" data-id="pack">
+            <span class="chip">02 Packaging</span><div class="ctitle">Titles and thumbnails</div>
+            <div class="ab">
+              <div class="abt" id="abA"><div class="t2" style="background:#FFCF4A">3 costly mistakes</div><span class="lt">A</span><p>The 3 mistakes costing you clients</p></div>
+              <div class="abt"><div class="t2" style="background:#111;color:#fff">Your next&nbsp;<span style="color:#A994FF">client</span></div><span class="lt">B</span><span class="win" id="abWin">Winner</span><p>Where your next client is hiding</p></div>
+            </div>
+            <p class="cfoot">Written before you film, then tested.</p>
+          </div>
+          <div class="it cardw" data-id="edit">
+            <span class="chip">03 Production</span><div class="ctitle">The long-form edit</div>
+            <div class="tlx" id="tlx" aria-hidden="true">
+              <div class="trk g" data-l="GFX"><i style="left:10%;width:12%"></i><i style="left:38%;width:9%"></i><i style="left:61%;width:14%"></i><i style="left:84%;width:8%"></i></div>
+              <div class="trk v" data-l="V1"><i style="left:0;width:21%"></i><i style="left:22%;width:17%"></i><i style="left:40%;width:24%"></i><i style="left:65%;width:13%"></i><i style="left:79%;width:21%"></i></div>
+              <div class="trk a" data-l="VO"><i style="left:0;width:48%"></i><i style="left:49%;width:51%"></i></div>
+              <b class="phd" id="phd"></b>
+            </div>
+            <p class="cfoot">Cut to keep the right viewers watching, with your graphics and sound.</p>
+          </div>
+          <div class="it cardw" data-id="shorts">
+            <span class="chip">03 Production</span><div class="ctitle">Shorts cut from every video</div>
+            <div class="vts" aria-hidden="true">
+              <div class="vt"><svg class="sl" viewBox="0 0 200 170"><circle cx="100" cy="58" r="38" fill="#57506f"/><path d="M18 170c4-48 40-72 82-72s78 24 82 72z" fill="#57506f"/></svg><span class="c1"></span><span class="c2"></span><span class="p">Shorts</span><span class="d">0:38</span></div>
+              <div class="vt"><svg class="sl" viewBox="0 0 200 170"><circle cx="100" cy="58" r="38" fill="#57506f"/><path d="M18 170c4-48 40-72 82-72s78 24 82 72z" fill="#57506f"/></svg><span class="c1"></span><span class="c2"></span><span class="p">Reels</span><span class="d">0:52</span></div>
+              <div class="vt"><svg class="sl" viewBox="0 0 200 170"><circle cx="100" cy="58" r="38" fill="#57506f"/><path d="M18 170c4-48 40-72 82-72s78 24 82 72z" fill="#57506f"/></svg><span class="c1"></span><span class="c2"></span><span class="p">TikTok</span><span class="d">0:29</span></div>
+            </div>
+            <p class="cfoot">Short-form from each long video, ready to post.</p>
+          </div>
+          <div class="it cardw" data-id="upload">
+            <span class="chip">04 Pipeline</span><div class="ctitle">Upload, done properly</div>
+            <div class="ckl" id="ckl">
+              <div class="ckr on"><b></b>Description and links</div>
+              <div class="ckr on"><b></b>Chapters</div>
+              <div class="ckr on"><b></b>Pinned comment</div>
+              <div class="ckr on"><b></b>End screen</div>
+              <div class="ckr on"><b></b>Every video points to your call</div>
+            </div>
+          </div>
+          <div class="it cardw" data-id="calls">
+            <span class="chip">04 Pipeline</span><div class="ctitle">Viewers into booked calls</div>
+            <div class="mcal" id="mcal" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div>
+            <p class="cfoot">Plus a monthly report and a short Loom every week.</p>
+          </div>
+          <div class="it c-final" data-id="final"><h3>Ideas, packaging, editing, Shorts and the route to a call. <em>Done for you, every week.</em></h3><a class="btn" href="#book">Book a free call →</a></div>
+        </div>
+        <svg class="arrows" aria-hidden="true"></svg>
+        <div class="hcur" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l17 9-7.5 2L8 21z" fill="#6C4BFF" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span><u>H</u>Henry</span></div>
+      </div>
+    </div>
+    <div class="zoneflag" id="zflag" aria-hidden="true">The breakdown</div>
   </div>
-  <a class="btn book" href="#book">Book a free call</a>
-  <p class="small">20 minutes. No hard sell. 2 founding spots for January 2027.</p>
 </section>
 
-<div class="proof" aria-label="Proof">
-  <span><b>235k</b> channel views</span>
-  <span><b>65.8k</b> views on one video</span>
-  <span><b>87%</b> of views from 6 long videos</span>
-</div>
-<p class="small" style="text-align:center;margin-top:10px">My own channel, as of December 2026.</p>
 
-<section class="n sec">
-  <h2 style="font-size:clamp(30px,4vw,44px)">Does this sound like you?</h2>
-  <div class="pain" id="pain"></div>
-</section>
-
-<section class="alt"><div class="n sec" style="display:flex;flex-direction:column;gap:18px">
-  <div class="eyebrow">Why I do this</div>
-  <h2 style="font-size:clamp(30px,4vw,44px)">I started with zero subscribers and no idea what I was doing</h2>
-  <p class="soft">I started a jiu-jitsu channel from nothing. My early videos got a few hundred views, and I assumed the answer was better editing.</p>
-  <p class="soft">It wasn't. Things changed when I picked topics my viewers were already searching for, and wrote the title and thumbnail before filming a second. Twenty-one videos later the channel had 235,000 views and was feeding a paid community.</p>
-  <p class="soft">Then I grew two other channels for free to prove it wasn't luck. Now I do it for coaches and business owners who'd rather run their business than edit.</p>
-</div></section>
-
-<section class="n sec" style="display:flex;flex-direction:column;gap:16px">
-  <h2 style="font-size:clamp(30px,4vw,44px)">Views don't pay you. The right viewers do.</h2>
-  <p class="soft">A video with 500 views from people who need your help beats one with 50,000 from people who never will. Most agencies sell you edits and chase views. I build every video around the person you want to sell to, and give each one a clear next step.</p>
-</section>
-
-<section id="system" class="alt"><div class="w sec" style="display:flex;flex-direction:column;gap:32px">
-  <div style="display:flex;flex-direction:column;gap:12px;max-width:720px">
-    <div class="eyebrow">The method</div>
-    <h2 style="font-size:clamp(30px,4vw,44px)">The Viewer-to-Client System</h2>
-  </div>
-  <div class="row" id="steps"></div>
-</div></section>
-
-<section class="n sec">
-  <h2 style="font-size:clamp(30px,4vw,44px);margin-bottom:12px">Your first 90 days</h2>
-  <div id="weeks"></div>
-</section>
-
-<section class="w row" style="padding-bottom:88px;gap:48px">
-  <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:20px">
-    <h2 style="font-size:32px">What you get each month</h2>
-    <div id="included" style="display:flex;flex-direction:column;gap:18px"></div>
-  </div>
-  <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:16px">
-    <div class="card"><h3 style="font-size:20px;margin-bottom:12px">This is for you if</h3><p class="soft" style="margin-bottom:8px">You're a coach, consultant or business owner with something that's already selling.</p><p class="soft">You'll film once a week and want YouTube to bring you clients, not just views.</p></div>
-    <div class="card"><h3 style="font-size:20px;margin-bottom:12px">It's not for you if</h3><p class="soft" style="margin-bottom:8px">You only want AdSense money.</p><p class="soft">You don't have an offer to sell yet.</p></div>
+<section id="video" hidden aria-label="Watch: how I work">
+  <div class="n sec">
+    <h2 class="h2">Watch how I'd do it for you.</h2>
+    <div id="vsl">
+      <div class="vsl-frame"><button type="button" class="vsl-play"><span class="vsl-icon" aria-hidden="true"></span>Play the video</button><span class="vsl-bar" aria-hidden="true"><i></i></span></div>
+    </div>
+    <div class="after"><a class="btn" href="#book">Book a free call →</a><span class="small">20 minutes, and three fixes for your channel.</span></div>
   </div>
 </section>
 
-<section class="alt"><div class="w sec row" style="gap:24px;align-items:stretch">
-  <div class="offer" style="flex:2 1 460px">
-    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><h2 style="font-size:30px">Full System</h2><span class="pill">2 founding spots</span></div>
-    <p class="soft">Ideas, packaging, editing and the route from video to booked call, all done for you. 3-month minimum, then rolling with 30 days' notice. You own the channel, the footage and every video.</p>
-    <p class="soft">The price depends on how many videos you post. We'll go through it on the call, with no hard sell.</p>
-    <a class="btn book" href="#book" style="align-self:flex-start">Book a free call</a>
+<section id="reviews">
+  <div class="w sec">
+    <h2 class="h2 fade">Proof, so far</h2>
+    <p class="lede">Client videos first, then my own channel. Two clients stay anonymous, and every number has the date I checked it. For clients I can show you views. For sales, I can only show you mine.</p>
+    <div class="case">
+      <div class="card fade lead">
+        <div class="lead-g">
+          <div><span class="x">30x</span><span class="xl">the views of their next best video</span></div>
+          <div>
+            <h3>A video I made start to finish</h3>
+            <div class="race"><div class="rc"><span>Their next best video</span><b>5.3K</b><span class="rb"><i style="--v:0.0327"></i></span></div><div class="rc me"><span>The one I made</span><b>162K</b><span class="rb"><i style="--v:1"></i></span></div></div>
+            <p class="soft">One video for a client's channel, from the idea to the upload.</p>
+            <span class="label">Client channel, kept anonymous · 9 December 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="card fade">
+        <h3>A video I made for a coach</h3>
+        <div class="race"><div class="rc"><span>Views on their next best recent</span><b>585</b><span class="rb"><i style="--v:0.1581"></i></span></div><div class="rc me"><span>Mine, in its first 10&nbsp;h&nbsp;57&nbsp;min</span><b>3.7K</b><span class="rb"><i style="--v:1"></i></span></div></div>
+        <span class="label">Coach, kept anonymous · 9 December 2026</span>
+      </div>
+      <div class="card fade">
+        <h3>A video I edited for BJJ Nutrition</h3>
+        <div class="race"><div class="rc"><span>Views on their typical long video</span><b>372</b><span class="rb"><i style="--v:0.0578"></i></span></div><div class="rc me"><span>Mine, in four days</span><b>6,436</b><span class="rb"><i style="--v:1"></i></span></div></div>
+        <span class="label">BJJ Nutrition · 11 December 2026</span>
+      </div>
+      <div class="card fade">
+        <h3>My own channel, and what the views turned into</h3>
+        <div class="paid"><div><b>88</b><span>course sales</span></div><div><b>14</b><span>coaching members</span></div></div>
+        <div class="race"><div class="rc"><span>Views on my first video</span><b>191</b><span class="rb"><i style="--v:0.0025"></i></span></div><div class="rc me"><span>Views on my best</span><b>75,536</b><span class="rb"><i style="--v:1"></i></span></div></div>
+        <p class="soft">All from YouTube. The channel had 266,734 views between its first upload on 17 October 2026 and 10 December 2026.</p>
+        <span class="label">My own channel · checked 9 and 10 December 2026; first video, 1 December</span>
+      </div>
+      <div class="card fade">
+        <h3>Founding clients</h3>
+        <p class="soft">I'm taking two founding clients. You get a reduced rate on the Full System for your first three months, and after 90 days you give me an honest video review, good or bad. Those reviews will go here, labelled as what they are.</p>
+        <div class="spots"><span>Founding spot 1 <b>Open</b></span><span>Founding spot 2 <b>Open</b></span></div>
+        <span class="label">Founding client (reduced rate)</span><br>
+        <a class="ghost" href="#book">Book a free call →</a>
+      </div>
+    </div>
   </div>
-  <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px">
-    <div class="card" style="border-radius:20px"><h3 style="font-size:18px;margin-bottom:8px">The guarantee</h3><p class="soft" style="font-size:16px">Post the videos we make, on schedule, for 90 days. If they don't average more views than your videos from the 90 days before, you get a full refund.</p></div>
-    <div class="card" style="border-radius:20px"><h3 style="font-size:18px;margin-bottom:8px">Already have an editor?</h3><p class="soft" style="font-size:16px">Packaging and Strategy: ideas, outlines, titles and thumbnails, while your editor keeps editing.</p></div>
-  </div>
-</div></section>
-
-<section class="n sec">
-  <h2 style="font-size:36px;margin-bottom:16px">Questions</h2>
-  <div id="faqs"></div>
 </section>
 
-<section id="book" class="alt"><div class="n" style="padding-block:104px;display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center">
-  <h2 style="font-size:clamp(32px,5vw,52px)">Book a free call.</h2>
-  <p class="soft" style="font-size:19px">20 minutes on Google Meet. We look at your channel together, I show you three fixes, and if it's a fit I'll explain how working together looks.</p>
-  <a class="btn" id="cal" href="https://calendly.com/henry-submissionmedia/free-youtube-call" target="_blank" rel="noopener" style="min-height:58px;padding:0 34px;font-size:18px">Pick a time</a>
-  <p class="small">Not ready? <a href="/tools/">Try the free Channel Doctor prompt</a> first.</p>
-</div></section>
+<section id="views" class="alt">
+  <div class="w sec v-top">
+    <h2 class="h2">Views don't pay you. <em>The right viewers do.</em></h2>
+    <p class="lede">A video with 500 views from people who need your help beats one with 50,000 from people who never will. Most YouTube help chases views. I build every video around the person you want to sell to, and give each one a clear next step.</p>
+  </div>
+  <div class="f-pin">
+    <div class="stage f-stage">
+      <div class="w f-grid">
+        <div class="f-read">
+          <div class="readouts">
+            <div><span>Views</span><b id="fViews">48,210</b></div>
+            <div><span>Right viewers</span><b id="fRight" class="uv">7</b></div>
+            <div><span>Calls booked</span><b id="fBooked" class="uv">7</b></div>
+          </div>
+          <p class="f-cap" id="fCap">They book a call. That's the whole job.</p>
+          <p class="f-ex">Example numbers, not client results</p>
+        </div>
+        <div class="f-vis" role="img" aria-label="Example: a video gets 48,210 views, and 7 of those viewers book a call">
+          <div class="a-video"><span class="vlabel">New video · 12:41</span><span class="play"></span><span class="pbar"><i></i><b></b></span></div>
+          <svg class="funnel-static" viewBox="0 0 400 140" aria-hidden="true"><g fill="#111"><circle cx="360" cy="63" r="2.3" opacity="0.21"/><circle cx="361" cy="94" r="2.2" opacity="0.15"/><circle cx="191" cy="75" r="2.2" opacity="0.19"/><circle cx="375" cy="93" r="1.8" opacity="0.16"/><circle cx="60" cy="72" r="1.7" opacity="0.19"/><circle cx="374" cy="42" r="2.3" opacity="0.24"/><circle cx="169" cy="98" r="1.7" opacity="0.15"/><circle cx="146" cy="126" r="2.4" opacity="0.11"/><circle cx="70" cy="109" r="2.5" opacity="0.13"/><circle cx="345" cy="13" r="2.9" opacity="0.31"/><circle cx="139" cy="84" r="2.0" opacity="0.17"/><circle cx="146" cy="124" r="2.9" opacity="0.11"/><circle cx="212" cy="67" r="2.1" opacity="0.20"/><circle cx="250" cy="69" r="2.5" opacity="0.20"/><circle cx="90" cy="89" r="2.9" opacity="0.16"/><circle cx="164" cy="104" r="2.1" opacity="0.14"/><circle cx="227" cy="123" r="2.8" opacity="0.11"/><circle cx="101" cy="16" r="2.8" opacity="0.30"/><circle cx="362" cy="108" r="2.9" opacity="0.13"/><circle cx="30" cy="38" r="1.7" opacity="0.25"/><circle cx="138" cy="94" r="2.9" opacity="0.16"/><circle cx="250" cy="108" r="2.0" opacity="0.13"/><circle cx="175" cy="61" r="2.7" opacity="0.21"/><circle cx="102" cy="18" r="2.1" opacity="0.29"/><circle cx="184" cy="58" r="2.6" opacity="0.21"/><circle cx="213" cy="99" r="2.8" opacity="0.15"/><circle cx="47" cy="45" r="2.1" opacity="0.24"/><circle cx="220" cy="16" r="2.6" opacity="0.30"/><circle cx="130" cy="105" r="2.4" opacity="0.14"/><circle cx="239" cy="82" r="2.9" opacity="0.17"/><circle cx="50" cy="101" r="2.6" opacity="0.14"/><circle cx="94" cy="43" r="1.6" opacity="0.24"/><circle cx="248" cy="60" r="2.4" opacity="0.21"/><circle cx="45" cy="25" r="2.9" opacity="0.28"/><circle cx="176" cy="55" r="2.4" opacity="0.22"/><circle cx="64" cy="115" r="2.4" opacity="0.12"/><circle cx="248" cy="63" r="1.9" opacity="0.21"/><circle cx="385" cy="88" r="2.5" opacity="0.16"/><circle cx="53" cy="36" r="2.0" opacity="0.26"/><circle cx="76" cy="57" r="2.7" opacity="0.22"/><circle cx="368" cy="76" r="1.9" opacity="0.18"/><circle cx="190" cy="45" r="1.7" opacity="0.24"/><circle cx="237" cy="107" r="1.8" opacity="0.13"/><circle cx="118" cy="120" r="1.9" opacity="0.12"/><circle cx="58" cy="121" r="2.0" opacity="0.11"/><circle cx="179" cy="69" r="2.1" opacity="0.19"/></g></svg>
+          <div class="a-cal">
+            <div class="calh"><span>Your calendar</span><span>This week</span></div>
+            <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+            <div class="cgrid" id="fGrid"><i class="cell"><span>Call</span></i><i class="cell on"><span>Call</span></i><i class="cell"><span>Call</span></i><i class="cell on"><span>Call</span></i><i class="cell"><span>Call</span></i><i class="cell"><span>Call</span></i><i class="cell on"><span>Call</span></i><i class="cell"><span>Call</span></i><i class="cell on"><span>Call</span></i><i class="cell"><span>Call</span></i><i class="cell on"><span>Call</span></i><i class="cell"><span>Call</span></i><i class="cell on"><span>Call</span></i><i class="cell"><span>Call</span></i><i class="cell on"><span>Call</span></i></div>
+          </div>
+        </div>
+      </div>
+      <canvas class="dots" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="w sec">
+    <h2 class="h2 fade">Is this you?</h2>
+    <p class="lede">Anyone with an offer people pay proper money for.</p>
+    <div class="who"><span>Coaches</span><span>Consultants</span><span>Agencies</span><span>Service businesses</span></div>
+    <div class="two">
+      <div class="card fade">
+        <h3>This is for you if</h3>
+        <ul class="list">
+          <li>You sell something people pay proper money for: coaching, consulting, a service, an agency retainer, a programme.</li>
+          <li>You've posted videos. A few hundred views each, and nobody has ever mentioned one on a sales call.</li>
+          <li>You hired an editor once. The videos looked better, and nothing else changed.</li>
+          <li>You know exactly what to say to a client. You just don't know what to film next.</li>
+          <li>You'll give it an hour or two a week, but not your evenings.</li>
+        </ul>
+      </div>
+      <div class="card fade">
+        <h3>It's not for you if</h3>
+        <ul class="list no">
+          <li>You want AdSense money or a big subscriber count for its own sake.</li>
+          <li>You don't have an offer yet. Get one selling first. YouTube makes a working offer bigger; it won't make one up for you.</li>
+          <li>You can't film once a week.</li>
+          <li>You want someone to promise you a number of leads. I won't, and you should be wary of anyone who does.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="alt">
+  <div class="w sec">
+    <h2 class="h2 fade">How we can work together</h2>
+    <div class="ways">
+      <div class="card main fade">
+        <span class="pill">2 founding spots for January</span>
+        <h3>Full System</h3>
+        <p class="soft">I run your channel. You film once a week, and I do the ideas, titles, thumbnails, edits, Shorts, upload and the next step in every video.</p>
+        <p class="soft">Post the videos on schedule for 90 days. If they don't average more views than your long videos from the 90 days before, you get a full refund. <a href="#guarantee">How the guarantee works</a></p>
+      </div>
+      <div class="card fade">
+        <h3>Packaging &amp; Strategy</h3>
+        <p class="soft">You keep your editor. I do everything before the edit: the ideas, outlines, titles and thumbnails. I set up the next step in every video, and look over each cut.</p>
+      </div>
+      <div class="card group" hidden>
+        <h3>Clicks To Clients</h3>
+        <p class="soft">My community, for when you'd rather make the videos yourself. It's free to join. The paid side opens on 11 January 2027: the full course, a live call every week, and notes on your titles and thumbnails.</p>
+        <a class="ghost" target="_blank" rel="noopener">Join free →</a>
+      </div>
+    </div>
+    <h3 style="font-size:24px;margin-top:56px">The Full System, each month</h3>
+    <div class="steps inv">
+      <div class="step fade"><div class="draw" aria-hidden="true"><span class="idea pop" style="--n:0"><u></u><u></u><u></u></span><span class="idea pop" style="--n:1"><u></u><u></u><u></u></span><span class="idea pop" style="--n:2"><u></u><u></u><u></u></span><span class="idea pop" style="--n:3"><u></u><u></u><u></u></span></div><h3><span class="chip">01 Ideas</span><span>Do they care?</span></h3><p class="soft">A strategy call and 4 video ideas with outlines, built from the questions your clients ask before they buy.</p></div>
+      <div class="step fade"><div class="draw" aria-hidden="true"><span class="tt pop" style="--n:0"><s></s><u></u><u></u></span><span class="tt pop" style="--n:1"><s></s><u></u><u></u></span><span class="tt pop" style="--n:2"><s></s><u></u><u></u></span><span class="tt pop" style="--n:3"><s></s><u></u><u></u></span></div><h3><span class="chip">02 Packaging</span><span>Do they click?</span></h3><p class="soft">4 titles and 4 thumbnails, written before you film.</p></div>
+      <div class="step fade"><div class="draw" aria-hidden="true"><div class="made"><div class="lg"><i class="pop" style="--n:0"></i><i class="pop" style="--n:1"></i><i class="pop" style="--n:2"></i><i class="pop" style="--n:3"></i></div><div class="sh"><i class="pop" style="--n:4"></i><i class="pop" style="--n:5"></i><i class="pop" style="--n:6"></i><i class="pop" style="--n:7"></i><i class="pop" style="--n:8"></i><i class="pop" style="--n:9"></i><i class="pop" style="--n:10"></i><i class="pop" style="--n:11"></i></div></div></div><h3><span class="chip">03 Production</span><span>Do they keep watching?</span></h3><p class="soft">4 long-form edits and 8 Shorts cut from them. Uploaded with descriptions, chapters, pinned comments and end screens.</p></div>
+      <div class="step fade"><div class="draw" aria-hidden="true"><svg class="route" viewBox="0 0 320 100"><path class="ln" pathLength="1" style="--d:.3s" d="M78,50 H112"/><path class="ln" pathLength="1" style="--d:.8s" d="M208,50 H242"/><g class="pop" style="--n:0"><rect x="2" y="26" width="76" height="48" rx="7" fill="#1c1a22"/><path d="M34,40 l14,10 l-14,10 z" fill="#fff"/></g><g class="pop" style="--n:6"><rect x="114" y="30" width="92" height="40" rx="20" fill="#fff" stroke="#E4E0D8"/><text x="160" y="55" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14" fill="#111">Next step</text></g><g class="pop" style="--n:12"><rect x="244" y="26" width="74" height="48" rx="10" fill="#6C4BFF"/><text x="281" y="55" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="#fff">Call</text></g></svg></div><h3><span class="chip">04 Pipeline</span><span>Do they do something after?</span></h3><p class="soft">One next step (your freebie, list or a call) set up across every video. A monthly report, a weekly Loom and WhatsApp for anything quick.</p></div>
+    </div>
+    <div class="after"><a class="btn" href="#book">Book a free call →</a><span class="small">We'll work out which one fits on the call.</span></div>
+  </div>
+</section>
+
+<section id="days">
+  <div class="d-pin">
+    <div class="stage d-stage">
+      <div class="w sec">
+        <h2 class="h2">Your first 90 days</h2>
+        <div class="d-grid">
+          <div class="d-list" style="margin-top:32px">
+            <div class="week fade"><b>Week 1</b><p class="soft">Strategy call, an audit of your channel and offer, and a 90-day plan built around your best client.</p><p class="have"><strong>You'll have</strong>Your first four video ideas, with titles and thumbnails.</p></div>
+            <div class="week fade"><b>Week 2</b><p class="soft">Your first filming session from my outlines, about 90 minutes. Nothing to learn word for word.</p><p class="have"><strong>You'll have</strong>Footage for your first videos.</p></div>
+            <div class="week fade"><b>Week 3</b><p class="soft">First video live: packaged, edited, uploaded, with your next step set up.</p><p class="have"><strong>You'll have</strong>A channel that points viewers at you.</p></div>
+            <div class="week fade"><b>Every month</b><p class="soft">Four new ideas, one filming session a week, and a report.</p><p class="have"><strong>You'll have</strong>Your views against your old average, and a count of any leads we can trace to YouTube.</p></div>
+          </div>
+          <div class="d-player" aria-hidden="true">
+            <div class="d-screen">
+              <div class="scene s-ideas"><p class="cap up">Your first four videos</p><div class="rowx"><div class="cd up" style="--n:0"><s></s><u></u><u></u></div><div class="cd up" style="--n:1"><s></s><u></u><u></u></div><div class="cd up" style="--n:2"><s></s><u></u><u></u></div><div class="cd up" style="--n:3"><s></s><u></u><u></u></div></div></div>
+              <div class="scene s-film"><svg class="you" viewBox="0 0 200 170"><circle cx="100" cy="58" r="38" fill="#57506f"/><path d="M18 170c4-48 40-72 82-72s78 24 82 72z" fill="#57506f"/></svg><span class="vf"></span><span class="rec">REC</span><p class="ol up">Your problem, the fix, the next step</p></div>
+              <div class="scene s-live"><span class="tv"></span><svg class="you" viewBox="0 0 200 170"><circle cx="100" cy="58" r="38" fill="#57506f"/><path d="M18 170c4-48 40-72 82-72s78 24 82 72z" fill="#57506f"/></svg><p class="cap up">Your first video, live</p><div class="ends"><div class="up" style="--n:2">Watch the next one</div><div class="go up" style="--n:3">Book a call</div></div></div>
+              <div class="scene s-rep"><p class="cap">Views per video</p><span class="eg">Example</span><div class="plot"><i style="--h:22;--n:0"></i><i style="--h:30;--n:1"></i><i style="--h:26;--n:2"></i><i style="--h:34;--n:3"></i><i style="--h:28;--n:4"></i><i style="--h:24;--n:5"></i><i class=nw style="--h:42;--n:6"></i><i class=nw style="--h:55;--n:7"></i><i class=nw style="--h:48;--n:8"></i><i class=nw style="--h:66;--n:9"></i><i class=nw style="--h:74;--n:10"></i><i class=nw style="--h:88;--n:11"></i><span class="avg"><em>Your old average</em></span></div></div>
+            </div>
+            <div class="d-ctl"><div class="d-bar"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><b></b></div><div class="d-meta"><span class="d-chap">Week 1</span><span>90 days</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="guarantee" class="alt">
+  <div class="n sec">
+    <div class="guar fade">
+      <h2 class="h2 fade" style="margin-bottom:18px">The guarantee</h2>
+      <figure class="gline"><svg viewBox="0 0 400 112" role="img" aria-label="Example chart: views per video in the 90 days before we start, and in the 90 days after, against the old average"><rect class="o" style="--n:0" x="6" y="76.0" width="22" height="34" rx="3"/><rect class="o" style="--n:1" x="38" y="58.0" width="22" height="52" rx="3"/><rect class="o" style="--n:2" x="70" y="70.0" width="22" height="40" rx="3"/><rect class="o" style="--n:3" x="102" y="50.0" width="22" height="60" rx="3"/><rect class="o" style="--n:4" x="134" y="66.0" width="22" height="44" rx="3"/><rect class="o" style="--n:5" x="166" y="62.0" width="22" height="48" rx="3"/><rect class="n" style="--n:6" x="212" y="60.0" width="22" height="50" rx="3"/><rect class="n" style="--n:7" x="244" y="48.0" width="22" height="62" rx="3"/><rect class="n" style="--n:8" x="276" y="54.0" width="22" height="56" rx="3"/><rect class="n" style="--n:9" x="308" y="32.0" width="22" height="78" rx="3"/><rect class="n" style="--n:10" x="340" y="40.0" width="22" height="70" rx="3"/><rect class="n" style="--n:11" x="372" y="18.0" width="22" height="92" rx="3"/><line class="ln" x1="0" y1="63.7" x2="400" y2="63.7"/></svg><figcaption><span>90 days before</span><span>90 days with me</span><small>If your new average doesn't beat the dashed line, you get your money back. Example chart.</small></figcaption></figure>
+      <p class="soft">This one's for the Full System. Post the videos we make, on schedule, for 90 days. If they don't average more views per video than your long-form videos from the 90 days before we started, I refund everything you paid for those 90 days. Each video is measured on its first 28 days in YouTube Studio. The 90 days start when your first video goes live. If you posted no long videos in the 90 days before we started, I compare against your last 10. If you've never posted one, there's nothing to beat, so the guarantee doesn't apply.</p>
+      <p class="soft">Why views and not clients? Because I can't control your offer or your sales calls, and anyone who promises you clients is guessing. Views are the part I can stand behind in writing.</p>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="w sec st-grid">
+    <figure class="st-pic fade"><img src="/assets/img/henry-420.webp" srcset="/assets/img/henry-420.webp 420w, /assets/img/henry-700.webp 700w" sizes="(min-width:900px) 390px, 324px" width="700" height="780" loading="lazy" decoding="async" alt="Henry Halford"><span class="hcur2" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l17 9-7.5 2L8 21z" fill="#6C4BFF" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span><u>H</u>Henry</span></span></figure>
+    <div class="story">
+    <h2 class="h2 fade" style="margin-bottom:24px">Why I do this</h2>
+    <p class="soft">I'm a jiu-jitsu competitor who started a YouTube channel with no audience and no idea what I was doing. My first two videos got 191 and 228 views (checked 1 December 2026).</p>
+    <p class="soft">Then I changed what I made, not how I made it. I picked a topic every person who trains cares about. I wrote the title and thumbnail before filming a second. I opened on the problem, not on me. By 10 December 2026 that video had 75,536 views, and the channel had 266,734.</p>
+    <p class="soft">After that, I did the same on other people's channels, and they got more views too. A typical long video on BJJ Nutrition gets 372 views. One I edited got 6,436 in four days (11 December 2026). Videos I made for two other channels beat their usual numbers as well.</p>
+    <p class="soft">But I'd missed something on my own channel. On 1 December 2026, my end screens had sent 317 views in total, out of 213,603. People watched to the end and had nowhere to go. Views without a next step are wasted, and that's the part most YouTube help skips.</p>
+    <p class="soft">So every video I make for you does two jobs: get the right people watching, and give them one clear way to work with you.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="n sec">
+    <h2 class="h2 fade" style="margin-bottom:12px">Questions</h2>
+    <details><summary>What if I get views but no clients?</summary>
+<p>That's what the fourth step is for. Every video points to one next step, your freebie, your list or a call with you, and the monthly report counts any leads we can trace to YouTube. I won't promise you clients. I'll make sure every viewer has a clear way to become one.</p></details>
+    <details><summary>My business isn't jiu-jitsu. Does this still apply?</summary>
+<p>The topic changes. The four decisions don't. A stranger still decides whether they care, whether they click, whether they keep watching and whether they do anything after. On the call I'll show you where your channel leaks on each one.</p></details>
+    <details><summary>How much of my time does it take?</summary>
+<p>About two hours a week. You film once a week from my outlines, on a day we agree, and give feedback on edits within 48 hours. Your first filming session takes about 90 minutes.</p></details>
+    <details><summary>I already have an editor.</summary>
+<p>Good, keep them. Packaging &amp; Strategy is for you: I do the ideas, outlines, titles and thumbnails, and your editor keeps editing. Most channels don't have an editing problem. They have an ideas and packaging problem.</p></details>
+    <details><summary>Do you do Shorts and Reels?</summary>
+<p>Yes. Full System includes 8 Shorts a month, cut from your long videos. Their job is to send people to the long videos and to you. You can post the same vertical files as Instagram Reels and on TikTok.</p></details>
+    <details><summary>What does it cost?</summary>
+<p>Each service has one set monthly price, so it depends on whether you want the Full System or Packaging &amp; Strategy. You'll get the number on the call, with no hard sell. Both have a 3-month minimum, then roll on with 30 days' notice. If it isn't worth it for your business, I'll tell you.</p></details>
+    <details><summary>Who owns the channel and the videos?</summary>
+<p>You do: the channel, your footage and every finished video. I work through YouTube's own channel permissions, so you never hand over your password.</p></details>
+    <details><summary>When will I see results?</summary>
+<p>Film on time and your first video's live in week three. I judge each one on its first 28 days, so by 90 days there's enough to compare with your old average. That's why the minimum is three months. I can't give you a date for your first client, because that depends on your offer and your calls too.</p></details>
+    <details><summary>I'm not comfortable on camera.</summary>
+<p>The first one's always the worst. We start with something you explain to clients every week anyway, so it feels like coaching. You work from an outline, not a script. You don't need a studio either: a phone, a decent mic and a window will do, and I'll send you a kit list.</p></details>
+    <details><summary>I don't have a channel yet, or I've only posted a few videos.</summary>
+<p>That's fine. We go straight into the Full System from video one. The guarantee needs your older videos to compare against, so it doesn't cover a brand-new channel.</p></details>
+  </div>
+</section>
+
+<section id="book" class="alt end">
+  <span class="fin" aria-hidden="true"></span>
+  <div class="n sec">
+    <p class="eyebrow">This is the end screen</p>
+    <h2 class="h2" id="book-h" tabindex="-1">Book a free call.</h2>
+    <p class="soft" style="font-size:19px">20 minutes on Google Meet. We look at your channel together and I give you three fixes. If working together makes sense, I'll explain how. If it doesn't, you keep the fixes.</p>
+    <a class="btn" id="cal" href="https://calendly.com/henry-submissionmedia/free-youtube-call" target="_blank" rel="noopener">Pick a time</a>
+    <div class="cal-embed"></div>
+    <p class="small">I'm taking two founding clients for January. Not ready? <a href="/tools/">Get the free Channel Doctor</a> first.</p>
+  </div>
+</section>
+</main>
 
 <footer><div class="w">
   <span>© 2026 Henry Halford · Submission Media</span>
-  <span>YouTube strategy, packaging and editing for coaches and business owners</span>
+  <span>YouTube strategy, packaging and editing for businesses that want clients</span>
+  <a href="/privacy/">Privacy</a>
 </div></footer>
 
+<script src="/vendor/gsap/3.15.1/gsap.min.js" defer></script>
+<script src="/vendor/gsap/3.15.1/ScrollTrigger.min.js" defer></script>
+<script src="/assets/config.js" defer></script>
+<script src="/assets/page.js" defer></script>
+<script src="/assets/board.js" defer></script>
+<script src="/assets/funnel.js" defer></script>
+<script src="/assets/sections.js" defer></script>
 <script>
-{
-const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const vids = [["How to Learn Jiu-Jitsu Faster Than Everyone in Your Gym",65.8],["The Mussolini Lock Explained",46.8],["Give Me 13 Minutes and I'll Make Your Guard Impossible to Pass",36.4],["If You Don't Understand This, You Don't Understand Guard",24.6],["The Only Escapes Video You Need",19.6]];
-const pain = [
-  "You post videos, but they get a few hundred views and no enquiries.",
-  "You hired an editor. The videos looked great, and nothing changed.",
-  "You never know what to film next, so you stop posting for weeks.",
-  "People who watch you love you, but they don't know how to work with you.",
-  "You'd rather spend your time coaching than learning YouTube."
-];
-const steps = [
-  ["Ideas","Videos built from your sales calls and what's already working in your niche.","videos your future clients actually want to watch."],
-  ["Packaging","Title and thumbnail before we film a second.","more of the right people click."],
-  ["Production","You film from my outline. I edit for retention: hook, pacing, payoff.","they watch to the end and trust you."],
-  ["Pipeline","Every video points to one next step: your freebie, your list or a call.","viewers become leads you can see and count."]
-];
-const weeks = [
-  ["Week 1","Find what's blocking your channel","An audit of your channel and offer, and a 90-day plan built around your buyers.","you know exactly what to film and why."],
-  ["Week 2","Film your first batch","One 90-minute session from my outlines. No scripts to memorise.","four videos' worth of footage in the bag."],
-  ["Week 3","Your first video goes live","Packaged, edited and uploaded, with your offer link set up.","your channel starts pointing viewers at you."],
-  ["Every month","Review and improve","A report on views against your old average and the leads that came from YouTube, plus your next four ideas.","each month builds on what worked."]
-];
-const included = [
-  "A monthly strategy call and your plan for the month",
-  "4 video ideas with outlines, built around what your buyers want",
-  "4 titles and 4 thumbnails, written before you film",
-  "4 long-form edits and 8 Shorts cut from them",
-  "Upload, descriptions, chapters and pinned comments",
-  "Your freebie or offer link set up in every video",
-  "A monthly report: views against your old average, and the leads that came from YouTube"
-];
-const faqs = [
-  ["How much of my time does it take?","About 2 hours a week: one filming session and a quick review of the edit."],
-  ["Do I need a studio?","No. A phone, a decent mic and a window. I'll send you a kit list."],
-  ["How much does it cost?","It depends on how many videos you post each month. You get a clear price on the call, and the guarantee covers you either way."],
-  ["I already have an editor.","Then Packaging and Strategy is the better fit: I handle the ideas, titles and thumbnails, and your editor keeps editing."],
-  ["When will I see results?","Packaging changes usually show in the first few videos. Leads build over 60 to 90 days, which is why the minimum is 3 months."],
-  ["Who owns the channel and footage?","You do, always."]
-];
-const tick = c => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`;
-const max = vids[0][1];
-document.getElementById("bars").innerHTML = vids.map(([t,v]) => `<div class="b"><span>${esc(t)}</span><b>${v}k</b><div class="t"><i style="width:${Math.round(v/max*100)}%"></i></div></div>`).join("");
-document.getElementById("pain").innerHTML = pain.map(t => `<div>${tick("#6C4BFF")}<span>${esc(t)}</span></div>`).join("");
-document.getElementById("steps").innerHTML = steps.map(([t,d,r],i) => `<div class="card step"><div class="k">0${i+1}</div><h3 style="font-size:20px">${esc(t)}</h3><p class="soft" style="font-size:16px">${esc(d)}</p><p style="font-size:15px"><b>Result:</b> ${esc(r)}</p></div>`).join("");
-document.getElementById("weeks").innerHTML = weeks.map(([w,h,d,r]) => `<div class="week"><b>${esc(w)}</b><div><h3>${esc(h)}</h3><p class="soft">${esc(d)}</p><p class="r"><b>Result:</b> ${esc(r)}</p></div></div>`).join("");
-document.getElementById("included").innerHTML = included.map(t => `<div class="tick">${tick("#6C4BFF")}<span>${esc(t)}</span></div>`).join("");
-document.getElementById("faqs").innerHTML = faqs.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
-const cal = document.getElementById("cal").href;
-document.querySelectorAll("a.book").forEach(a => { a.href = cal; a.target = "_blank"; a.rel = "noopener"; });
-}
-</script>
-<script>
-/* Carry the link tags from YouTube descriptions (utm_*) through to Calendly, so each booking shows which video sent it. */
-(() => {
-  const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
-  const here = new URLSearchParams(location.search);
-  let tags = new URLSearchParams();
-  keys.forEach(k => here.get(k) && tags.set(k, here.get(k)));
-  try {
-    if ([...tags].length) sessionStorage.setItem("hdy_utm", tags.toString());
-    else tags = new URLSearchParams(sessionStorage.getItem("hdy_utm") || "");
-  } catch (e) {}
-  if (![...tags].length) return;
-  document.querySelectorAll("a[href]").forEach(a => {
-    const u = new URL(a.href, location.href);
-    const otherPage = u.hostname === location.hostname && u.pathname !== location.pathname;
-    if (u.hostname !== "calendly.com" && !otherPage) return;
-    tags.forEach((v, k) => u.searchParams.has(k) || u.searchParams.set(k, v));
-    a.href = u.href;
-  });
-})();
+/* The sales video section. VSL_SRC in /assets/config.js is an .mp4 link or a YouTube link.
+   Empty: the section stays hidden. Set: it shows a play button, and the video loads only when someone taps it. */
+addEventListener("DOMContentLoaded", () => {
+  const src = ((window.HDY_CONFIG || {}).VSL_SRC || "").trim();
+  const sec = document.getElementById("video"), slot = document.getElementById("vsl");
+  if (!src || !sec || !slot) return;
+  const yt = src.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+  const frame = slot.querySelector(".vsl-frame");
+  slot.querySelector("button").addEventListener("click", () => {
+    let el;
+    if (yt) {
+      el = document.createElement("iframe");
+      el.src = "https://www.youtube-nocookie.com/embed/" + yt[1] + "?autoplay=1&rel=0&playsinline=1";
+      el.title = "Henry Does YouTube: how I work";
+      el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      el.allowFullscreen = true;
+    } else {
+      el = document.createElement("video");
+      el.src = src;
+      el.controls = true;
+      el.playsInline = true;
+    }
+    frame.replaceChildren(el);
+    if (el.play) el.play().catch(() => {});
+  }, { once: true });
+  sec.hidden = false;
+  const link = document.querySelector(".hero .hvid"), tease = document.querySelector(".hero .tease");
+  if (link && tease) { link.hidden = false; tease.hidden = true; tease.style.display = "none"; }
+  if (location.hash === "#video") {   // the browser couldn't scroll to it while it was hidden
+    const go = () => sec.scrollIntoView({ block: "start" });
+    go();
+    addEventListener("load", go);
+  }
+});
+
+/* The Clicks To Clients card shows once the free Skool group's link is set (SKOOL_URL in /assets/config.js). */
+addEventListener("DOMContentLoaded", () => {
+  const url = ((window.HDY_CONFIG || {}).SKOOL_URL || "").trim();
+  const card = document.querySelector("#services .card.group");
+  if (!url || !card) return;
+  card.querySelector("a").href = url;
+  card.hidden = false;
+});
 </script>
 </body>
 </html>
