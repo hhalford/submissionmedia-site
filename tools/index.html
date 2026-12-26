@@ -3,10 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free YouTube AI Tools</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Free YouTube Tools | Henry Does YouTube</title>
+<meta name="description" content="Five free tools for anyone who wants clients from YouTube. Copy a prompt, paste it into ChatGPT or Claude, and see which of your videos bring clients, with titles, hooks, thumbnails and reels to match.">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(/assets/fonts/bricolage-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Bricolage fallback";src:local("Arial");size-adjust:104.95%;ascent-override:88.61%;descent-override:25.73%;line-gap-override:0%}
+@font-face{font-family:"Inter fallback";src:local("Arial");size-adjust:107.4%;ascent-override:90.32%;descent-override:22.35%;line-gap-override:0%}
+#strip{position:fixed;left:0;right:0;top:0;z-index:50;height:58px;display:flex;align-items:center;gap:14px;padding:0 14px 0 18px;background:var(--bg);border-bottom:1px solid var(--line);opacity:0;visibility:hidden}
+#strip .who{font:800 17px/1 "Bricolage Grotesque","Bricolage fallback",Arial,sans-serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto}
+#strip .line{display:none;font:600 14px Inter,"Inter fallback",Arial,sans-serif;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto}
+#strip .btn{min-height:40px;padding:0 16px;font-size:14px;border:0;background:var(--sig);color:#FFFFFF}
+@media (min-width:760px){#strip .who{margin-right:0}#strip .line{display:block}#strip{padding-inline:28px 20px;gap:22px}}
+.sbar{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--line)}
+.sbar i{position:absolute;inset:0;background:var(--sig);transform-origin:0 50%;transform:scaleX(0)}
+.sbar b{position:absolute;left:0;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--sig)}
+.sbar .tk{position:absolute;top:0;width:3px;height:3px;margin-left:-1.5px;background:var(--bg)}
+</style>
 <style>
 /* VOICE: a peer who builds things, short and plain, like Ghost Skills but for coaches.
    IDEA: a YouTube studio shelf; every tool is a "pack" that came from a video, scrubbed with the brand progress bar.
@@ -19,10 +33,10 @@
 --sig:#6C4BFF;--sigink:light-dark(#4B2FD6,#A797FF);--tint:light-dark(#EEEAFF,#1D1840)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px;scroll-behavior:smooth}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Inter fallback",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque","Bricolage fallback",Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;letter-spacing:-.02em}
 h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.015em}
 h3{font-size:21px;font-weight:600}
@@ -92,6 +106,7 @@ pre{margin:0;padding:18px;max-height:440px;overflow:auto;font:14px/1.6 ui-monosp
 .signup input:focus-visible{outline:3px solid var(--sig);outline-offset:1px}
 .signup .btn{margin-top:8px;justify-self:start}
 .signup .msg{font-size:15px;min-height:1.4em}
+.signup .msg .next{display:block;margin-top:10px}
 .hp{position:absolute;left:-5000px}
 .gate{padding:22px 18px}.gate h3{margin-bottom:8px}.gate p{color:var(--soft)}.gate .signup{margin-top:18px}
 /* teardown band */
@@ -108,17 +123,23 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 </style>
 </head>
 <body>
+<header id="strip" data-manual>
+  <a class="who" href="/">Henry Does YouTube</a>
+  <span class="line">I break down what works. Then I do it for your channel.</span>
+  <a class="btn" href="/#book">Book a free call →</a>
+  <div class="sbar" aria-hidden="true"><i></i><b></b></div>
+</header>
 
 <div class="band" style="padding-bottom:0">
 <div class="wrap">
 <header>
   <a class="mark" href="/" aria-label="Henry Does YouTube home">Henry Does YouTube<div class="bar"><i></i></div></a>
-  <nav><a href="#doctor">Channel Doctor</a><a href="#tools">All tools</a><a href="/#book">Book a call</a></nav>
+  <nav><a href="#doctor">Channel Doctor</a><a href="#tools">All tools</a><a href="/#book">Book a free call</a></nav>
 </header>
 
 <section class="hero" id="top">
   <div>
-    <h1>Free AI tools that show you which videos bring clients</h1>
+    <h1>Free tools that show you which videos bring clients</h1>
     <p class="lede">Each tool comes from one of my videos. Copy it, paste it into ChatGPT or Claude, and get straight answers about your own channel. Channel Doctor asks for your email first. The other four are open.</p>
     <div class="ctas">
       <a class="btn solid" href="#doctor">Get Channel Doctor</a>
@@ -263,17 +284,19 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 
 <section class="band" id="next" style="background:var(--deep)">
 <div class="wrap">
-  <h2>Get the swipe file, plus every new tool first</h2>
-  <p class="lede" style="margin-bottom:0">40 title formats and 10 thumbnail layouts that work for coaches. Leave your email and it opens straight away, and you'll get every new tool the day it's out.</p>
+  <span class="tag">Free resources + the weekly newsletter</span>
+  <h2 style="margin-top:14px">Get the swipe file + every new tool first</h2>
+  <p class="lede" style="margin-bottom:0">40 title formats and 10 thumbnail layouts for anyone who wants clients from YouTube. Leave your email and the swipe file opens straight away. You'll also get every new tool the day it's out, and The Breakdown every Tuesday: one channel, title or funnel, and how to fix it.</p>
   <form class="signup" id="signup" novalidate>
     <label for="fname">First name</label>
     <input id="fname" name="FNAME" autocomplete="given-name" placeholder="Your first name">
     <label for="email">Email</label>
     <input id="email" name="EMAIL" type="email" autocomplete="email" required placeholder="you@example.com">
-    <div class="hp" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off"></div>
+    <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input id="hp" name="b_dab6b84a9b86720eb3276690e_98b17ef0c0" type="text" tabindex="-1" autocomplete="off" value=""></div>
     <button class="btn solid" type="submit" id="sbtn">Get the swipe file</button>
     <p class="msg" id="smsg" role="status"></p>
   </form>
+  <p class="note">One video I made for a client has 162K views. The best of their other videos has 5.3K. (9 Dec 2026)</p>
 </div>
 </section>
 
@@ -296,7 +319,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
     <div class="ctas"><a class="btn solid" href="/#book">Book a free call</a></div>
   </div>
   <ul>
-    <li>For coaches and business owners who sell something</li>
+    <li>For coaches, consultants, agencies and service businesses that already sell something</li>
     <li>Specific to your channel, not a template</li>
     <li>No hard sell</li>
   </ul>
@@ -304,7 +327,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 </section>
 
 <div class="band" style="padding-block:28px">
-<footer class="wrap"><span>Henry Does YouTube, by Henry Halford</span><span>Free tools for turning YouTube views into clients</span></footer>
+<footer class="wrap"><span>Henry Does YouTube, by Henry Halford</span><span>Free tools for turning YouTube views into clients</span><a href="/privacy/">Privacy</a></footer>
 </div>
 
 <script>
@@ -520,14 +543,28 @@ form.addEventListener("submit", e => {
   e.preventDefault();
   const email = form.EMAIL.value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { smsg.textContent = "Please enter a valid email address."; return; }
-  if (hp.value) { form.reset(); smsg.textContent = "You're in."; return; }
+  if (hp.value) { form.reset(); smsg.textContent = "You're in."; return; } // honeypot: only bots fill it, so nothing goes to Mailchimp
   if (!MC) { smsg.textContent = "Signups open very soon. Check back in a day or two."; return; }
   sbtn.disabled = true; smsg.textContent = "Adding you...";
   const cb = "mc" + Date.now();
-  const url = MC.replace("/post?", "/post-json?") + "&EMAIL=" + encodeURIComponent(email) + "&FNAME=" + encodeURIComponent(form.FNAME.value.trim()) + "&c=" + cb;
+  const src = (() => {
+    let s = new URLSearchParams(location.search).get("utm_source") || "";
+    if (!s) { try { s = new URLSearchParams(sessionStorage.getItem("hdy_utm") || "").get("utm_source") || ""; } catch (e) {} }
+    return ({ youtube: "youtube", yt: "youtube", instagram: "instagram", ig: "instagram", x: "x", twitter: "x", linkedin: "linkedin", skool: "skool" })[s.toLowerCase()] || "direct";
+  })();
+  const url = MC.replace("/post?", "/post-json?") + "&EMAIL=" + encodeURIComponent(email) + "&FNAME=" + encodeURIComponent(form.FNAME.value.trim()) + "&SOURCE=" + src + "&c=" + cb;
   const sc = document.createElement("script");
   const done = (ok, text) => { sbtn.disabled = false; smsg.textContent = text; sc.remove(); delete window[cb]; if (ok) form.reset(); };
-  const swipe = text => { smsg.textContent = text + " "; const a = document.createElement("a"); a.href = "/swipe/"; a.textContent = "Open the swipe file"; smsg.append(a); };
+  const swipe = text => {
+    smsg.textContent = text + " ";
+    const a = document.createElement("a"); a.href = "/swipe/"; a.textContent = "Open the swipe file"; smsg.append(a);
+    const SKOOL = (window.HDY_CONFIG && HDY_CONFIG.SKOOL_URL) || ""; // free Skool group "Clicks To Clients": set SKOOL_URL in /assets/config.js. While it's empty, no invite shows.
+    if (!SKOOL) return;
+    const next = document.createElement("span"); next.className = "next";
+    next.append("If you're not in it yet, join Clicks To Clients, my free community for people who want clients from YouTube. ");
+    const s = document.createElement("a"); s.href = SKOOL; s.target = "_blank"; s.rel = "noopener"; s.textContent = "Join the free group";
+    next.append(s); smsg.append(next);
+  };
   const joined = text => {
     swipe(text); openDoctor();
     if (form.id === "dform") document.querySelector('.copy[data-p="doctor"]').focus();
@@ -564,5 +601,8 @@ form.addEventListener("submit", e => {
   });
 })();
 </script>
+<script src="/assets/config.js" defer></script>
+<script src="/assets/page.js" defer></script>
+<script>addEventListener("DOMContentLoaded", () => window.HDY && HDY.page && HDY.page.initStrip({ ctaHref: "/#book", sections: "section[id]" }));</script>
 </body>
 </html>

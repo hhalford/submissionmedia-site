@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All the free stuff | Henry Does YouTube</title>
+<meta name="description" content="Everything free from Henry Does YouTube: the Channel Doctor, the swipe file and weekly newsletter, and a free call about your channel.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtube.submissionmedia.com/links/">
+<meta property="og:title" content="Henry Does YouTube: all the free stuff">
+<meta property="og:description" content="Free tools, the swipe file, the weekly newsletter and a free call, for anyone who wants clients from YouTube.">
+<meta property="og:image" content="https://youtube.submissionmedia.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* /links: the link in bio and the "all the free stuff" page for YouTube descriptions.
+   One column of doors, each with a one-line label and the brand progress bar, filling from first view to the call.
+   Built for Instagram's in-app browser: plain CSS that older WebViews know, no fixed bars, nothing wider than 320px. */
+@font-face{font-family:"Bricolage Grotesque";src:url(/assets/fonts/bricolage-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Bricolage fallback";src:local("Arial");size-adjust:104.95%;ascent-override:88.61%;descent-override:25.73%;line-gap-override:0%}
+@font-face{font-family:"Inter fallback";src:local("Arial");size-adjust:107.4%;ascent-override:90.32%;descent-override:22.35%;line-gap-override:0%}
+:root{--paper:#F7F5F0;--ink:#111111;--soft:#3A3833;--mute:#5F5B53;--card:#FFFFFF;--line:#E4E0D8;--uv:#6C4BFF;--uvi:#4B2FD6;--tint:#EEEAFF;
+  --head:"Bricolage Grotesque","Bricolage fallback",Arial,sans-serif;--body:Inter,"Inter fallback",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#F7F5F0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:28px 16px 36px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.mark{display:inline-block;font:800 19px/1 var(--head);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.mark .bar{position:relative;display:block;height:4px;margin-top:7px;border-radius:4px;background:var(--line)}
+.mark .bar i{position:absolute;left:0;top:0;bottom:0;width:62%;border-radius:4px;background:var(--uv)}
+.mark .bar i::after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--uv)}
+h1{font:800 34px/1.02 var(--head);letter-spacing:-.025em;margin:28px 0 0}
+.lede{margin:10px 0 0;color:var(--soft);font-size:17px}
+.doors{display:flex;flex-direction:column;margin-top:22px}
+.door{position:relative;display:flex;align-items:center;margin-top:12px;min-height:84px;padding:16px 16px 22px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.door:first-child{margin-top:0}
+.door:hover{border-color:var(--uv)}
+.door:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.door .txt{display:block;flex:1 1 auto}
+.door b{display:block;font:800 19px/1.15 var(--head);letter-spacing:-.01em}
+.door .lbl{display:block;margin-top:4px;font:500 15px/1.4 var(--body);color:var(--soft)}
+.door .go{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:12px;border-radius:50%;background:var(--tint);color:var(--uvi);font:700 18px/1 var(--body)}
+.door .pb{position:absolute;left:16px;right:16px;bottom:10px;height:3px;border-radius:3px;background:var(--line)}
+.door .pb i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--uv)}
+.door .pb i::after{content:"";position:absolute;right:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--uv)}
+.door.call{background:var(--uv);border-color:var(--uv);color:#FFFFFF}
+.door.call:hover{background:#5A39F0}
+.door.call .lbl{color:#FFFFFF}
+.door.call .go{background:#FFFFFF;color:var(--uvi)}
+.door.call .pb{background:rgba(255,255,255,.3)}
+.door.call .pb i,.door.call .pb i::after{background:#FFFFFF}
+.foot{margin-top:28px;font-size:14px;color:var(--mute)}
+@media (min-width:600px){.wrap{padding-top:56px}h1{font-size:44px}.door b{font-size:21px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="mark" href="/">Henry Does YouTube<span class="bar"><i></i></span></a>
+  <h1>All the free stuff</h1>
+  <p class="lede">For anyone who wants clients from YouTube, not just views. Start with whichever fits.</p>
+
+  <nav class="doors" aria-label="Free things from Henry Does YouTube">
+    <a class="door" data-door="doctor" href="/tools/">
+      <span class="txt"><b>Channel Doctor</b><span class="lbl">Free tool: see which of your videos bring in clients.</span></span>
+      <span class="go" aria-hidden="true">&rarr;</span><span class="pb" aria-hidden="true"><i style="width:25%"></i></span>
+    </a>
+    <a class="door" data-door="news" href="/tools/#next">
+      <span class="txt"><b>Free resources + the weekly newsletter</b><span class="lbl">The swipe file now, then The Breakdown every Tuesday.</span></span>
+      <span class="go" aria-hidden="true">&rarr;</span><span class="pb" aria-hidden="true"><i style="width:50%"></i></span>
+    </a>
+    <a class="door" data-door="skool" hidden>
+      <span class="txt"><b>Clicks To Clients, the free community</b><span class="lbl">My free Skool group for people who want clients from YouTube.</span></span>
+      <span class="go" aria-hidden="true">&rarr;</span><span class="pb" aria-hidden="true"><i style="width:75%"></i></span>
+    </a>
+    <a class="door call" data-door="call" href="/#book">
+      <span class="txt"><b>Book a free call</b><span class="lbl">20 minutes on Google Meet. I look at your channel and give you three fixes.</span></span>
+      <span class="go" aria-hidden="true">&rarr;</span><span class="pb" aria-hidden="true"><i style="width:100%"></i></span>
+    </a>
+  </nav>
+  <p style="margin:26px 0 0;text-align:center;font-size:14px"><a href="/privacy/" style="color:#5F5B53">Privacy</a></p>
+
+  <p class="foot">Henry Does YouTube, by Henry Halford</p>
+</main>
+
+<script src="/assets/config.js" defer></script>
+<script>
+/* Doors that wait on something Henry hasn't made yet, set in /assets/config.js. Until then they stay hidden or say less. */
+addEventListener("DOMContentLoaded", () => {
+  const cfg = window.HDY_CONFIG || {};
+  const skool = document.querySelector('a.door[data-door="skool"]');
+  if (cfg.SKOOL_URL && skool) { skool.href = cfg.SKOOL_URL; skool.hidden = false; }
+  const call = document.querySelector('a.door[data-door="call"]');
+  if (cfg.VSL_SRC && call) {
+    call.querySelector("b").textContent = "Watch the 2-minute video and book a free call";
+    call.href = call.href.replace(/#book$/, "#video");   // straight to the video on the homepage
+  }
+});
+</script>
+<script>
+/* Carry the link tags from YouTube descriptions (utm_*) through to Calendly, so each booking shows which video sent it. */
+(() => {
+  const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  const here = new URLSearchParams(location.search);
+  let tags = new URLSearchParams();
+  keys.forEach(k => here.get(k) && tags.set(k, here.get(k)));
+  try {
+    if ([...tags].length) sessionStorage.setItem("hdy_utm", tags.toString());
+    else tags = new URLSearchParams(sessionStorage.getItem("hdy_utm") || "");
+  } catch (e) {}
+  if (![...tags].length) return;
+  document.querySelectorAll("a[href]").forEach(a => {
+    const u = new URL(a.href, location.href);
+    const otherPage = u.hostname === location.hostname && u.pathname !== location.pathname;
+    if (u.hostname !== "calendly.com" && !otherPage) return;
+    tags.forEach((v, k) => u.searchParams.has(k) || u.searchParams.set(k, v));
+    a.href = u.href;
+  });
+})();
+</script>
+</body>
+</html>
