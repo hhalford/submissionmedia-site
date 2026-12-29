@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free YouTube Tools | Henry Does YouTube</title>
+<title>Free YouTube Tools | Henry Halford</title>
 <meta name="description" content="Five free tools for anyone who wants clients from YouTube. Copy a prompt, paste it into ChatGPT or Claude, and see which of your videos bring clients, with titles, hooks, thumbnails and reels to match.">
 <link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -124,7 +124,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 </head>
 <body>
 <header id="strip" data-manual>
-  <a class="who" href="/">Henry Does YouTube</a>
+  <a class="who" href="/">Henry Halford</a>
   <span class="line">I break down what works. Then I do it for your channel.</span>
   <a class="btn" href="/#book">Book a free call →</a>
   <div class="sbar" aria-hidden="true"><i></i><b></b></div>
@@ -133,7 +133,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 <div class="band" style="padding-bottom:0">
 <div class="wrap">
 <header>
-  <a class="mark" href="/" aria-label="Henry Does YouTube home">Henry Does YouTube<div class="bar"><i></i></div></a>
+  <a class="mark" href="/" aria-label="Henry Halford home">Henry Halford<div class="bar"><i></i></div></a>
   <nav><a href="#doctor">Channel Doctor</a><a href="#tools">All tools</a><a href="/#book">Book a free call</a></nav>
 </header>
 
@@ -327,7 +327,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 </section>
 
 <div class="band" style="padding-block:28px">
-<footer class="wrap"><span>Henry Does YouTube, by Henry Halford</span><span>Free tools for turning YouTube views into clients</span><a href="/privacy/">Privacy</a></footer>
+<footer class="wrap"><span>Henry Halford</span><span>Free tools for turning YouTube views into clients</span><a href="/privacy/">Privacy</a></footer>
 </div>
 
 <script>
@@ -558,11 +558,11 @@ form.addEventListener("submit", e => {
   const swipe = text => {
     smsg.textContent = text + " ";
     const a = document.createElement("a"); a.href = "/swipe/"; a.textContent = "Open the swipe file"; smsg.append(a);
-    const SKOOL = (window.HDY_CONFIG && HDY_CONFIG.SKOOL_URL) || ""; // free Skool group "Clicks To Clients": set SKOOL_URL in /assets/config.js. While it's empty, no invite shows.
+    const SKOOL = (window.HDY_CONFIG && HDY_CONFIG.SKOOL_URL) || ""; // Skool group "Clicks To Clients" (paid): set SKOOL_URL in /assets/config.js. While it's empty, no invite shows.
     if (!SKOOL) return;
     const next = document.createElement("span"); next.className = "next";
-    next.append("If you're not in it yet, join Clicks To Clients, my free community for people who want clients from YouTube. ");
-    const s = document.createElement("a"); s.href = SKOOL; s.target = "_blank"; s.rel = "noopener"; s.textContent = "Join the free group";
+    next.append("Want help using it? Clicks To Clients is my paid community for people who want clients from YouTube. ");
+    const s = document.createElement("a"); s.href = SKOOL; s.target = "_blank"; s.rel = "noopener"; s.textContent = "Join the Skool community";
     next.append(s); smsg.append(next);
   };
   const joined = text => {

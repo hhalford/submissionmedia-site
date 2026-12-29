@@ -51,7 +51,11 @@
     const f = document.createElement("iframe");
     f.src = u.href;
     f.title = "Pick a time for your free call";
-    slot.appendChild(f);
+    const wait = document.createElement("p");   // Calendly can take several seconds, and a blank box looks broken
+    wait.className = "cal-wait"; wait.setAttribute("role", "status");
+    wait.textContent = "Loading the calendar. If it doesn't show up, use the link above.";
+    f.addEventListener("load", () => wait.remove());
+    slot.append(wait, f);
     if (cal) {   // the new-tab link stays, as the way through if the embed is blocked
       cal.textContent = "Open the booking page in a new tab";
       cal.classList.remove("btn");

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Henry Does YouTube | YouTube for businesses that want clients</title>
+<title>Henry Halford | YouTube for businesses that want clients</title>
 <meta name="description" content="I break down what works on YouTube, then I do it for your channel: ideas, titles and thumbnails, editing, Shorts and the route from video to booked call. For coaches, consultants and anyone with an offer to sell.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://youtube.submissionmedia.com/">
-<meta property="og:title" content="Henry Does YouTube: I break down what works, then I do it for your channel">
+<meta property="og:title" content="Henry Halford: I break down what works, then I do it for your channel">
 <meta property="og:description" content="Ideas, titles and thumbnails, editing, Shorts and the route from video to booked call. Book a free 20-minute call.">
 <meta property="og:image" content="https://youtube.submissionmedia.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -94,7 +94,8 @@ html.js #strip{display:flex}
 .sbar .tk{position:absolute;top:0;width:3px;height:3px;margin-left:-1.5px;background:var(--paper)}
 html.motion:not(.fade-off) .fade{transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
 html.motion:not(.fade-off) .fade:not(.in){opacity:0;transform:translateY(18px)}
-.cal-embed iframe{display:block;width:100%;height:720px;border:0;margin-top:24px;border-radius:14px;background:#fff}
+.cal-wait{position:absolute;inset:0 0 auto;margin:0;padding:90px 24px;text-align:center;font:500 17px/1.5 var(--body);color:var(--ink)}
+.cal-embed iframe{position:relative;display:block;width:100%;height:720px;border:0;margin-top:24px;border-radius:14px}
 #book #cal.quiet{background:none;color:var(--uvi);min-height:0;padding:0;margin-top:14px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 /* page:css:end */
 /* funnel:css:start */
@@ -166,7 +167,9 @@ html.motion:not(.funnel-off) #views canvas.dots{display:block;position:absolute;
 .mark .bar{position:relative;display:block;height:4px;margin-top:7px;border-radius:4px;background:var(--line)}
 .mark .bar i{position:absolute;inset:0 38% 0 0;border-radius:4px;background:var(--uv)}
 .mark .bar i::after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--uv)}
-.hero-top .plain{font:500 15px var(--body);color:var(--soft);text-decoration:none}
+.hero-top .links{display:flex;gap:18px}.hero-top .mark{white-space:nowrap}
+@media (max-width:520px){.hero-top .wide{display:none}}
+.hero-top .plain{white-space:nowrap;font:500 15px var(--body);color:var(--soft);text-decoration:none}
 .hero h1{font-weight:800;font-size:clamp(36px,10vw,44px);line-height:.98;letter-spacing:-.028em;max-width:15em}
 .hero .sub{font-size:16px;line-height:1.55;color:var(--soft);margin-top:18px;max-width:34em}
 .hero .ctas{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap;align-items:center}
@@ -329,7 +332,7 @@ html.motion:not(.board-off) .zoneflag{display:block;position:absolute;z-index:11
 .vsl-bar{position:absolute;left:16px;right:16px;bottom:16px;height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
 .vsl-bar i{position:absolute;left:0;top:-4px;width:12px;height:12px;margin-left:-2px;border-radius:50%;background:var(--uv)}
 .cal-embed:empty{display:none}
-.cal-embed{width:100%;min-height:700px;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.cal-embed{position:relative;width:100%;min-height:700px;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 /* sections:css:start */
 /* proof bar: two by two on phones, so it's one glance rather than a long scroll */
 @media (max-width:559px){
@@ -503,7 +506,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;col
 <div id="vh-probe" aria-hidden="true"></div>
 <script>HDY.vh()</script>
 <header id="strip">
-  <a class="who" href="/">Henry Does YouTube</a>
+  <a class="who" href="/">Henry Halford</a>
   <span class="line">I break down what works. Then I do it for your channel.</span>
   <a class="btn" href="#book">Book a free call →</a>
   <div class="sbar" aria-hidden="true"><i></i><b></b></div>
@@ -513,8 +516,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;col
   <div class="stage">
     <div class="hero">
       <div class="hero-top">
-        <a class="mark" href="/">Henry Does YouTube<span class="bar"><i></i></span></a>
-        <a class="plain" href="/tools/">Free tools</a>
+        <a class="mark" href="/">Henry Halford<span class="bar"><i></i></span></a>
+        <span class="links"><a class="plain" data-skool target="_blank" rel="noopener" hidden>Skool<span class="wide"> community</span></a><a class="plain" href="/tools/">Free tools</a></span>
       </div>
       <p class="eyebrow">YouTube for businesses that want clients</p>
       <h1>I break down what works on YouTube. <em>Then I do it for your channel.</em></h1>
@@ -740,8 +743,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;col
       </div>
       <div class="card group" hidden>
         <h3>Clicks To Clients</h3>
-        <p class="soft">My community, for when you'd rather make the videos yourself. It's free to join. The paid side opens on 11 January 2027: the full course, a live call every week, and notes on your titles and thumbnails.</p>
-        <a class="ghost" target="_blank" rel="noopener">Join free →</a>
+        <p class="soft">My community, for when you'd rather make the videos yourself. It's a paid group and it's brand new, so I'm still adding lessons. Early members get one-to-one help from me while I build it.</p>
+        <a class="ghost" data-skool target="_blank" rel="noopener">See the community →</a>
       </div>
     </div>
     <h3 style="font-size:24px;margin-top:56px">The Full System, each month</h3>
@@ -843,6 +846,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;col
     <a class="btn" id="cal" href="https://calendly.com/henry-submissionmedia/free-youtube-call" target="_blank" rel="noopener">Pick a time</a>
     <div class="cal-embed"></div>
     <p class="small">I'm taking two founding clients for January. Not ready? <a href="/tools/">Get the free Channel Doctor</a> first.</p>
+    <p class="small" data-skool-row hidden>Rather make the videos yourself? <a data-skool target="_blank" rel="noopener">Join my Skool community</a>.</p>
   </div>
 </section>
 </main>
@@ -860,6 +864,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;col
 <script src="/assets/board.js" defer></script>
 <script src="/assets/funnel.js" defer></script>
 <script src="/assets/sections.js" defer></script>
+<script src="/assets/popup.js" defer></script>
 <script>
 /* The sales video section. VSL_SRC in /assets/config.js is an .mp4 link or a YouTube link.
    Empty: the section stays hidden. Set: it shows a play button, and the video loads only when someone taps it. */
@@ -874,7 +879,7 @@ addEventListener("DOMContentLoaded", () => {
     if (yt) {
       el = document.createElement("iframe");
       el.src = "https://www.youtube-nocookie.com/embed/" + yt[1] + "?autoplay=1&rel=0&playsinline=1";
-      el.title = "Henry Does YouTube: how I work";
+      el.title = "Henry Halford: how I work";
       el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       el.allowFullscreen = true;
     } else {
@@ -896,13 +901,12 @@ addEventListener("DOMContentLoaded", () => {
   }
 });
 
-/* The Clicks To Clients card shows once the free Skool group's link is set (SKOOL_URL in /assets/config.js). */
+/* Everything about the Skool group shows once its link is set (SKOOL_URL in /assets/config.js). */
 addEventListener("DOMContentLoaded", () => {
   const url = ((window.HDY_CONFIG || {}).SKOOL_URL || "").trim();
-  const card = document.querySelector("#services .card.group");
-  if (!url || !card) return;
-  card.querySelector("a").href = url;
-  card.hidden = false;
+  if (!url) return;
+  document.querySelectorAll("a[data-skool]").forEach(a => { a.href = url; a.hidden = false; });
+  document.querySelectorAll("#services .card.group,[data-skool-row]").forEach(el => { el.hidden = false; });
 });
 </script>
 </body>
