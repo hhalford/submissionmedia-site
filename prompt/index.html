@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The research prompt | Henry Halford</title>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(/assets/fonts/bricolage-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F5F0;color:#111;font:17px/1.6 Inter,system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:clamp(32px,8vw,80px) 20px}
+h1{font:800 clamp(34px,8vw,52px)/1.05 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+#p{background:#fff;border:1px solid #E4E0D8;border-radius:14px;padding:22px;margin:24px 0}
+button{font:600 17px/1 Inter,sans-serif;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:#6C4BFF;color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #111;outline-offset:3px}
+a{color:#4B2FD6}
+</style>
+</head>
+<body>
+<main>
+<h1>The research prompt</h1>
+<p>Fill in the brackets, then paste it into an AI chat that can search the web.</p>
+<p id="p">I sell [what] to [who]. They watch [channels]. Search the web for 10 more channels they'd watch. Find long videos from the last 12 months with at least 3 times that channel's usual views. For each, give me the link, date, views and usual views. Tell me what the topics, titles and thumbnails have in common, then give me 10 video ideas for my business based on them. Only use numbers you can see on a page. If you can't check something, say so.</p>
+<button type="button" id="c" aria-live="polite">Copy the prompt</button>
+<p style="margin-top:32px"><a href="/tools/?utm_source=youtube&amp;utm_content=v01">See the other free tools</a></p>
+</main>
+<script>
+c.onclick = async () => {
+  try { await navigator.clipboard.writeText(p.textContent); c.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren(p); c.textContent = "Selected. Now copy it"; }
+};
+</script>
+</body>
+</html>
